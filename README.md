@@ -22,6 +22,7 @@ npm run sync-scenes   # the same for Zacess Scenes
 npm run sync-games    # the same for Zacess Games
 npm run sync-profile  # the same for Zacess Profile
 npm run sync-docs     # the documentation pages, from every product repository
+npm run sync-releases # the newest release notes of each tool, for the releases page
 npm run build    # static site in dist/, then the search index in dist/pagefind
 npm run verify   # headings, links, writing style, the security headers, the docs and the contrast floors
 npx wrangler deploy --autoconfig=false   # publish dist/ as static assets on Cloudflare
@@ -57,6 +58,12 @@ their rules and keys, the Learn to Code tracks and the release files from the ne
 [zacesshq/games](https://github.com/zacesshq/games) release into `src/data/games.json` and copies the
 stills into `public/games/images`. Each publishes its version at `/scenes/version.txt` and
 `/games/version.txt`.
+
+The [releases page](https://zacess.com/releases/) is drawn from `src/content/releases`.
+`scripts/sync-releases.mjs` writes one Markdown file there for each of the five newest GitHub
+releases of the themes, scenes, games and profile repositories, with the notes as they were
+published. A GitHub release is made after its tag is published, so a new version can reach this
+page one deploy later than it reaches its own product page.
 
 The [accessibility profile page](https://zacess.com/profile/) follows the same pattern.
 `scripts/sync-profile.mjs` reads the tagline, the reasons, the example profile, the commands, the

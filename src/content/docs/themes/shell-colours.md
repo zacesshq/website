@@ -7,11 +7,11 @@ order: 46
 product: "Zacess Themes"
 source: "themes"
 repo: "zacesshq/themes"
-ref: "v1.0.0"
-refLabel: "v1.0.0"
-release: "1.0.0"
+ref: "v1.3.0"
+refLabel: "v1.3.0"
+release: "1.3.0"
 path: "docs/shell-colours.md"
-sourceUrl: "https://github.com/zacesshq/themes/blob/v1.0.0/docs/shell-colours.md"
+sourceUrl: "https://github.com/zacesshq/themes/blob/v1.3.0/docs/shell-colours.md"
 ---
 
 Shell syntax highlighting can name the terminal's ANSI colours instead of fixed values, so commands

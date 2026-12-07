@@ -56,6 +56,13 @@ const FAMILY = [
     alt: games.menu.alt,
   },
 ];
+// the newest release of each tool, read from the synced release data so the versions stay true
+const RELEASES = [
+  { name: "Zacess Themes", version: themes.version, repo: "themes", href: "/themes/" },
+  { name: "Zacess Scenes", version: scenes.version, repo: "scenes", href: "/scenes/" },
+  { name: "Zacess Games", version: games.version, repo: "games", href: "/games/" },
+  { name: "Zacess Profile", version: profile.version, repo: "profile", href: "/profile/" },
+];
 ---
 <BaseLayout
   title="Zacess: make every page accessible"
@@ -64,26 +71,61 @@ const FAMILY = [
   <link slot="head" rel="stylesheet" href="/studio/studio.css">
   <link slot="head" rel="stylesheet" href="/studio/themes.css">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div>
       <p class="status"><span class="dot" aria-hidden="true"></span>Pre-release: an early browser version is open to try</p>
       <h1 id="hero-title">Make every page <mark>accessible.</mark></h1>
-      <p class="lead">Zacess is a free, open-source reader that turns slides, PDFs, handouts, whiteboards and web pages into notes in your own reading profile. An accessibility profile carries your reading needs into every terminal, editor and web page. The same contrast-checked colours carry on into code themes, calm terminal scenes and original terminal games, so every screen you work in reads the same way.</p>
-      <p class="tagline" data-read><span class="w">Read.</span> <span class="w">Listen.</span> <span class="w">Learn.</span> <span class="w">Your</span> <span class="w">way.</span></p>
+      <p class="lead">Free, open-source tools for reading and coding your way. A reader turns slides, PDFs and web pages into notes in your own reading profile. The same checked colours carry into code themes for {words(EDITORS.length + TERMINALS.length)} editors and terminals, an accessibility profile, terminal scenes and games.</p>
+      <p class="tagline" data-read><span class="w">Read.</span> <span class="w">Listen.</span> <span class="w">Learn.</span> <span class="w">Code.</span> <span class="w">Your</span> <span class="w">way.</span></p>
       <p class="said">Zacess is said like "success": za-SESS.</p>
       <div class="actions">
-        <a class="button primary" href={SITE.app}>Try it in your browser</a>
-        <a class="button" href="/themes/">Try the code themes</a>
-        <a class="button" href={SITE.discussions}>Join the discussion</a>
+        <a class="button primary" href={SITE.app}>Try the reader</a>
+        <a class="button" href="/themes/">Explore the themes</a>
       </div>
       <p class="actions-note">The app is an early version. It opens PDFs, Word files, images, web pages and text, with more arriving in each release.</p>
+      </div>
+      <div class="hero-art">
+        <img class="hero-shot" src={FAMILY[1].src} width={FAMILY[1].width} height={FAMILY[1].height} alt={FAMILY[1].alt}>
+        <img class="hero-shot" src={FAMILY[2].src} width={FAMILY[2].width} height={FAMILY[2].height} alt={FAMILY[2].alt}>
+      </div>
     </div>
   </section>
 
+  <section class="band-dark" aria-labelledby="studio-title">
+    <div class="wrap">
+      <p class="eyebrow">Try it here</p>
+      <h2 id="studio-title">See it in <mark>your theme</mark></h2>
+      <p class="intro">Pick a theme, then a scene, a game, a code sample or a starter profile. The screen shows it as your terminal or editor would.</p>
+      <Studio id="home-studio" compact />
+    </div>
+  </section>
+
+  <section aria-labelledby="family-title">
+    <div class="wrap">
+      <p class="eyebrow">The tools</p>
+      <h2 id="family-title">Ready to use <mark>today</mark></h2>
+      <p class="intro">Four tools that share one palette, checked so every colour stays readable. All of them are free and open source.</p>
+      <ul class="family">
+        {FAMILY.map((f) => (
+          <li class="family-card">
+            <img src={f.src} width={f.width} height={f.height} loading="lazy" alt={f.alt}>
+            <div class="family-body">
+              <h3>{f.title}</h3>
+              <p>{f.line}</p>
+              <p class="more"><a href={f.href}>{f.link}</a></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
   <section class="band" aria-labelledby="what-title">
     <div class="wrap">
-      <h2 id="what-title">What it does</h2>
+      <p class="eyebrow">The reader</p>
+      <h2 id="what-title">One app for <mark>every page</mark></h2>
       <p class="intro">One app in place of the separate reader, magnifier, recorder and study tools many students juggle today. The engine behind it is built and tested. An early browser version is open to try.</p>
-      <ul class="features">
+      <div class="split">
+      <ul class="plain-list one">
         <li>
           <h3>Your reading profile</h3>
           <p>Contrast, size, spacing, column width and colours set once and kept. Presets for low vision, dyslexia, reduced visual clutter, screen readers and a gentle warm view. Nothing changes without you.</p>
@@ -109,99 +151,77 @@ const FAMILY = [
           <p>Export to accessible HTML, EPUB 3 and braille-ready files. Your notes stay yours, in open formats.</p>
         </li>
       </ul>
+      <figure class="shot">
+        <img src="/assets/screens/reader-cream.png" width="1280" height="800" loading="lazy" alt="The Zacess reader in a browser. On the left a panel to open a file or paste text. On the right lecture notes on Ohm's law shown in the dyslexia friendly profile: large widely spaced black text on cream, under Play and Stop buttons and a speed slider.">
+        <figcaption>The browser version with the dyslexia friendly profile on cream.</figcaption>
+      </figure>
+      </div>
       <p class="more"><a href="/features/">See every feature and whether it is built yet</a></p>
     </div>
   </section>
 
   <section aria-labelledby="how-title">
     <div class="wrap">
-      <h2 id="how-title">How it works</h2>
-      <ol class="steps">
+      <p class="eyebrow">Three steps</p>
+      <h2 id="how-title">How it <mark>works</mark></h2>
+      <div class="split">
+      <ol class="steps single">
         <li><h3>Bring any page</h3><p>A PDF, a photo of a handout, a projected slide, a whiteboard or a web page.</p></li>
         <li><h3>Zacess rebuilds it</h3><p>It finds the text, the headings and the reading order and keeps equations and tables intact.</p></li>
         <li><h3>Read it your way</h3><p>See it in your profile, listen to it, study from it or export it. The original is never changed.</p></li>
       </ol>
+      <figure class="shot">
+        <img src="/assets/screens/reader.png" width="1280" height="800" loading="lazy" alt="The Zacess reader in a browser. On the left a panel to open a file or paste text. On the right lecture notes on Ohm's law rebuilt as headings, paragraphs and a list, under Play and Stop buttons and a speed slider.">
+        <figcaption>Pasted lecture notes, rebuilt and ready to read or hear.</figcaption>
+      </figure>
+      </div>
       <p class="more"><a href="/how-it-works/">Follow a page through Zacess step by step</a></p>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="private-title">
-    <div class="wrap two">
-      <div>
-        <h2 id="private-title">Private by default</h2>
-        <p>Zacess works on your device. Your files are not uploaded, there is no account to make and it keeps working offline. Any cloud feature will always be optional, clearly labelled and show you what it would send first.</p>
-        <p class="more"><a href="/privacy/">Read how Zacess handles your files and data</a></p>
-      </div>
-      <div>
-        <h2 id="roadmap-title">Roadmap</h2>
-        <p>The core that does the real work is built and tested. The browser version is next: an early build is <a href="https://app.zacess.com">open to try now</a>. The apps for Windows, macOS, Linux, iOS and Android follow on the same core.</p>
-        <p class="more"><a href="/roadmap/">See the roadmap from v0 to v4</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="open-title">
-    <div class="wrap two">
-      <div>
-        <h2 id="open-title">Free and open source</h2>
-        <p>Everything that runs on your device is free, for good. The code is open under the AGPL-3.0 licence, so anyone can check how it works and nobody can take it and close it.</p>
-        <p>We are building in the open on GitHub. Share what you find hard to read, the tools you use today and what would help.</p>
-        <p class="more"><a href="/open-source/">How Zacess stays free and how to help</a></p>
-      </div>
-      <div>
-        <h2 id="a11y-title">Accessibility first</h2>
-        <p>WCAG 2.2 AA is our minimum everywhere, with AAA contrast in the reading view. Zacess is designed for screen readers and works fully from the keyboard. Colour is never the only signal and motion follows your settings.</p>
-        <p class="more"><a href="/accessibility/">Read our accessibility statement</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="more-title">
+  <section class="band" aria-labelledby="new-title">
     <div class="wrap">
-      <h2 id="more-title">Find out more</h2>
-      <ul class="features">
-        <li>
-          <h3>About Zacess</h3>
-          <p>Why it exists, who it is for and where the name comes from.</p>
-          <p class="more"><a href="/about/">About Zacess</a></p>
-        </li>
-        <li>
-          <h3>Questions and answers</h3>
-          <p>Cost, devices, languages, offline use, braille and universities.</p>
-          <p class="more"><a href="/faq/">Read the FAQ</a></p>
-        </li>
-        <li>
-          <h3>Get in touch</h3>
-          <p>Feedback, accessibility problems, security reports and enquiries.</p>
-          <p class="more"><a href="/contact/">Contact Zacess</a></p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="studio-title">
-    <div class="wrap">
-      <h2 id="studio-title">See it in your theme</h2>
-      <p class="intro">Pick a theme, then a scene, a game, a code sample or a starter profile. The screen shows it as your terminal or editor would.</p>
-      <Studio id="home-studio" compact />
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="family-title">
-    <div class="wrap">
-      <h2 id="family-title">More from Zacess</h2>
-      <p class="intro">An accessibility profile writes your reading needs into each terminal and editor you use. Everything we make shares one palette, checked so every colour stays readable. There are code themes for ten editors and eight terminals. Terminal scenes react to your builds and commands. Fourteen original terminal games come with their own sound and music. All of it is free and open source.</p>
-      <ul class="family">
-        {FAMILY.map((f) => (
-          <li class="family-card">
-            <img src={f.src} width={f.width} height={f.height} loading="lazy" alt={f.alt}>
-            <div class="family-body">
-              <h3>{f.title}</h3>
-              <p>{f.line}</p>
-              <p class="more"><a href={f.href}>{f.link}</a></p>
-            </div>
+      <p class="eyebrow">Latest releases</p>
+      <h2 id="new-title">What is <mark>new</mark></h2>
+      <p class="intro">The newest version of each tool. Every release says what changed and why.</p>
+      <ul class="releases">
+        {RELEASES.map((r) => (
+          <li>
+            <a class="release-name" href={r.href}>{r.name}</a>
+            <span class="release-version">Version {r.version}</span>
+            <a href={`https://github.com/zacesshq/${r.repo}/releases/tag/v${r.version}`} aria-label={`${r.name} ${r.version} release notes on GitHub`}>Release notes</a>
           </li>
         ))}
+      </ul>
+      <p class="more"><a href="/releases/">See every release</a></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="promise-title">
+    <div class="wrap">
+      <p class="eyebrow">Our promise</p>
+      <h2 id="promise-title">Yours, <mark>for good</mark></h2>
+      <ul class="plain-list">
+        <li>
+          <h3>Private by default</h3>
+          <p>Zacess works on your device. Your files are not uploaded, there is no account to make and it keeps working offline.</p>
+          <p class="more"><a href="/privacy/">How Zacess handles your files</a></p>
+        </li>
+        <li>
+          <h3>Free and open source</h3>
+          <p>Everything that runs on your device is free, for good. The code is open under the AGPL-3.0 licence, so nobody can take it and close it.</p>
+          <p class="more"><a href="/open-source/">How Zacess stays free</a></p>
+        </li>
+        <li>
+          <h3>Accessibility first</h3>
+          <p>WCAG 2.2 AA is our minimum everywhere, with AAA contrast in the reading view. It works fully from the keyboard and motion follows your settings.</p>
+          <p class="more"><a href="/accessibility/">Our accessibility statement</a></p>
+        </li>
+        <li>
+          <h3>Built in the open</h3>
+          <p>The core is built and tested and an early browser version is open to try. The apps for Windows, macOS, Linux, iOS and Android follow on the same core.</p>
+          <p class="more"><a href="/roadmap/">The roadmap from v0 to v4</a></p>
+        </li>
       </ul>
     </div>
   </section>

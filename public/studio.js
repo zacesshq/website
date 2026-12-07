@@ -444,7 +444,12 @@
       else if (mode === "code") renderCode(state.theme, item, announce);
       else renderProfile(item, announce);
       if (root.hasAttribute("data-hash") && history.replaceState) {
-        history.replaceState(null, "", "#" + mode + "/" + state.theme + "/" + item);
+        // a link to a section of the page (#install-title) keeps its address on the first draw,
+        // or the visitor would never land on that section
+        var here = location.hash.slice(1), section = null;
+        try { section = here && !root.hasAttribute("data-drawn") ? document.getElementById(decodeURIComponent(here)) : null; } catch (e) {}
+        if (!section) history.replaceState(null, "", "#" + mode + "/" + state.theme + "/" + item);
+        root.setAttribute("data-drawn", "");
       }
       remember();
       // a page can follow the studio, as the themes page does with its contrast figures and grid

@@ -82,8 +82,21 @@
 
   items.forEach(function (item) {
     item.addEventListener("click", function () {
-      choose(item.getAttribute("data-theme-choice"));
+      var choice = item.getAttribute("data-theme-choice");
       close(true);
+      // the new colours open out from the button in a circle. Reduced motion and browsers
+      // without view transitions switch in one step, with nothing moving
+      var still = !document.startViewTransition || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+      if (still) { choose(choice); return; }
+      var box = button.getBoundingClientRect();
+      var x = box.left + box.width / 2, y = box.top + box.height / 2;
+      var reach = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      document.startViewTransition(function () { choose(choice); }).ready.then(function () {
+        root.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + reach + "px at " + x + "px " + y + "px)"] },
+          { duration: 450, easing: "cubic-bezier(0.23, 1, 0.32, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(function () {});
     });
   });
 
@@ -127,6 +140,23 @@
     if (menu.open && !event.target.closest(".site-menu")) close(false);
   });
   // the wide layout shows the list without the button, so nothing is left open behind it
-  var wide = window.matchMedia("(min-width: 76rem)");
+  var wide = window.matchMedia("(min-width: 60rem)");
   if (wide.addEventListener) wide.addEventListener("change", function (m) { if (m.matches) close(false); });
+})();
+
+// a link to a section (#install-title) can land in the wrong place when pictures and the studio
+// load after the jump and push the page down. The jump is made again as the page settles and
+// never once the reader has scrolled for themselves
+(function () {
+  if (!location.hash || location.hash.length < 2) return;
+  var target;
+  try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+  if (!target) return;
+  var moved = false;
+  var stop = function () { moved = true; };
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (name) {
+    window.addEventListener(name, stop, { passive: true, once: true });
+  });
+  var land = function () { if (!moved) target.scrollIntoView({ block: "start", behavior: "instant" }); };
+  window.addEventListener("load", function () { land(); setTimeout(land, 400); setTimeout(land, 1200); });
 })();

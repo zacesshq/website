@@ -7,11 +7,11 @@ order: 39
 product: "Zacess Scenes"
 source: "scenes"
 repo: "zacesshq/scenes"
-ref: "v1.1.0"
-refLabel: "v1.1.0"
-release: "1.1.0"
+ref: "v1.1.1"
+refLabel: "v1.1.1"
+release: "1.1.1"
 path: "docs/snapshots.md"
-sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.0/docs/snapshots.md"
+sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.1/docs/snapshots.md"
 ---
 
 `zacess-scenes snapshot` draws a scene with the real renderer and no terminal:
@@ -53,6 +53,6 @@ coloured text plays the pixel scenes exactly. Each lower half block covers the l
 row and the next, so a page that grows every block a little to close the gaps shows no seams
 between rows. Spaces in a run draw nothing, so a run of one colour carries on across a short gap
 rather than starting again. The frames go through the flash
-meter, so a page playing them never flashes. [frames](https://github.com/zacesshq/scenes/tree/v1.1.0/docs/frames) holds frames for eight scenes
+meter, so a page playing them never flashes. [frames](https://github.com/zacesshq/scenes/tree/v1.1.1/docs/frames) holds frames for eight scenes
 (`koi-pond`, `lanterns`, `tea`, `constellations`, `fog`, `traffic-jam`, `drought` and `zacess`),
 six seconds each at 6 frames a second, which keeps each file between about 0.7 and 1.1 MB.

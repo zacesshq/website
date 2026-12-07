@@ -7,11 +7,11 @@ order: 42
 product: "Zacess Themes"
 source: "themes"
 repo: "zacesshq/themes"
-ref: "v1.0.0"
-refLabel: "v1.0.0"
-release: "1.0.0"
+ref: "v1.3.0"
+refLabel: "v1.3.0"
+release: "1.3.0"
 path: "docs/how-it-works.md"
-sourceUrl: "https://github.com/zacesshq/themes/blob/v1.0.0/docs/how-it-works.md"
+sourceUrl: "https://github.com/zacesshq/themes/blob/v1.3.0/docs/how-it-works.md"
 ---
 
 <figure class="diagram" role="img" aria-label="Diagram beginning with palette/zacess.json">
@@ -35,10 +35,10 @@ flowchart LR
 
 </details>
 
-1. [`palette/zacess.json`](https://github.com/zacesshq/themes/blob/v1.0.0/palette/zacess.json) holds every colour: the interface, the syntax tokens
+1. [`palette/zacess.json`](https://github.com/zacesshq/themes/blob/v1.3.0/palette/zacess.json) holds every colour: the interface, the syntax tokens
    and the 16 terminal colours of each theme, the font style of each token, the pairs of tokens that
    must look different and the floors the checks enforce, with any text floor a theme sets for
-   itself. [`palette/schema.json`](https://github.com/zacesshq/themes/blob/v1.0.0/palette/schema.json)
+   itself. [`palette/schema.json`](https://github.com/zacesshq/themes/blob/v1.3.0/palette/schema.json)
    describes its shape.
 2. `npm run build` writes every editor's files from the palette. The generated files are committed,
    so each folder under `editors/` stands alone.
@@ -47,8 +47,14 @@ flowchart LR
 4. `npm run preview` draws the SVG previews as real text in each theme's colours and writes
    `previews/themes.json`, the data the themes page on the Zacess website is built from.
 5. `npm run verify` runs the build and the previews again and fails if anything committed differs.
+6. `npm run audit` measures the VS Code themes with
+   [vscode-theme-audit](https://github.com/mickaellherminez/vscode-theme-audit), an independent
+   tool pinned at 0.3.0. It checks contrast and how far apart 37 pairs of colours stay under
+   simulated colour vision deficiency. The results it sets aside, each with a reason, are in
+   `editors/vscode/.vscode-theme-audit.json`, which the build writes.
 
-The checks need Node.js 24 and nothing else: the scripts have no dependencies.
+The checks need Node.js 24 and nothing else: the scripts have no dependencies. The audit is the one
+step that fetches a package, through `npx`.
 
 ## Layout
 

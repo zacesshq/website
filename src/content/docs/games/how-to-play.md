@@ -7,11 +7,11 @@ order: 41
 product: "Zacess Games"
 source: "games"
 repo: "zacesshq/games"
-ref: "v1.1.0"
-refLabel: "v1.1.0"
-release: "1.1.0"
+ref: "v1.1.1"
+refLabel: "v1.1.1"
+release: "1.1.1"
 path: "docs/how-to-play.md"
-sourceUrl: "https://github.com/zacesshq/games/blob/v1.1.0/docs/how-to-play.md"
+sourceUrl: "https://github.com/zacesshq/games/blob/v1.1.1/docs/how-to-play.md"
 ---
 
 The rules of every game in Zacess Games: the goal, the rules, the scoring, how a game is won or lost, a tip and the keys. Each game shows the same page in the terminal with `?` (`F1` in the three typing games). The keys every game shares, the flags and the settings are on the [controls sheet](/docs/reference/games-controls/).

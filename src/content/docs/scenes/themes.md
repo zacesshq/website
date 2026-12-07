@@ -7,11 +7,11 @@ order: 38
 product: "Zacess Scenes"
 source: "scenes"
 repo: "zacesshq/scenes"
-ref: "v1.1.0"
-refLabel: "v1.1.0"
-release: "1.1.0"
+ref: "v1.1.1"
+refLabel: "v1.1.1"
+release: "1.1.1"
 path: "docs/themes.md"
-sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.0/docs/themes.md"
+sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.1/docs/themes.md"
 ---
 
 The colours are the terminal and syntax colours of [Zacess

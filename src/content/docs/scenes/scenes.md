@@ -7,11 +7,11 @@ order: 40
 product: "Zacess Scenes"
 source: "scenes"
 repo: "zacesshq/scenes"
-ref: "v1.1.0"
-refLabel: "v1.1.0"
-release: "1.1.0"
+ref: "v1.1.1"
+refLabel: "v1.1.1"
+release: "1.1.1"
 path: "docs/scenes.md"
-sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.0/docs/scenes.md"
+sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.1/docs/scenes.md"
 ---
 
 There are 65 built-in scenes: 14 general scenes, the original ten among them, which also show while

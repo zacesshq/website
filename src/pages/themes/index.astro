@@ -3,9 +3,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHead from "../../components/PageHead.astro";
 import { SITE } from "../../site";
 import data from "../../data/themes.json";
-import { SAMPLES } from "../../data/samples";
-import { render, THEME_IDS, THEME_NAMES } from "../../lib/highlight";
+import { THEME_IDS, THEME_NAMES } from "../../lib/highlight";
 import Studio from "../../components/Studio.astro";
+import { EDITORS, TERMINALS } from "../../data/theme-targets";
+import { words } from "../../lib/words";
 
 const REPO = "https://github.com/zacesshq/themes";
 const RELEASES = `${REPO}/releases`;
@@ -44,19 +45,6 @@ const FOR: Record<string, string> = {
   "warm-light": "A gentler light theme for anyone who finds high contrast too intense, with dark brown and earthy colours on warm paper",
 };
 
-// the generated preview images of the Warm pair, copied from the themes repository by sync-themes
-const WARM = [
-  { id: "warm-dark", alt: "Zacess Warm Dark: TypeScript, Python, Rust, HTML and diff lines in cream and soft amber, rust, olive, teal and rose on warm dark brown, with bold keywords and italic comments" },
-  { id: "warm-light", alt: "Zacess Warm Light: the same code in dark brown and deep rust, olive, teal and plum on warm paper, with bold keywords and italic comments" },
-];
-
-const groups = await Promise.all(
-  SAMPLES.map(async (s) => ({
-    sample: s,
-    blocks: await Promise.all(THEME_IDS.map(async (id) => ({ id, html: await render(id, s.id) }))),
-  })),
-);
-
 const CARDS = [
   { name: "VS Code", status: "On the VS Code Marketplace", how: "Search for Zacess Themes in the Extensions view or run code --install-extension zacess.zacess-themes, then pick a theme with Preferences: Color Theme.", path: "editors/vscode", links: [{ label: "Zacess Themes on the VS Code Marketplace", url: "https://marketplace.visualstudio.com/items?itemName=zacess.zacess-themes" }] },
   { name: "Cursor, Windsurf and VSCodium", status: "On Open VSX", how: "Editors built on VS Code that use Open VSX, such as Cursor, Windsurf, VSCodium and Antigravity, find Zacess Themes in their Extensions view.", path: "editors/vscode", links: [{ label: "Zacess Themes on Open VSX", url: "https://open-vsx.org/extension/zacess/zacess-themes" }] },
@@ -75,7 +63,7 @@ const CARDS = [
 ---
 <BaseLayout
   title="Code themes"
-  description="Ten code themes for editors and terminals: eight high contrast themes in the same colours as the Zacess reader at 7:1 contrast, plus Warm Dark and Warm Light, a gentler pair at 4.5:1. Try each theme on 20 languages. The selection, current line and find matches always stand out."
+  description="Ten code themes for editors and terminals: eight high contrast themes in the same colours as the Zacess reader at 7:1 contrast, plus Warm Dark and Warm Light, a gentler pair at 4.5:1. Try each theme on 20 languages and switch between them from the VS Code status bar. The selection, current line and find matches always stand out."
 >
   <link slot="head" rel="stylesheet" href="/themes/code-themes.css">
   <link slot="head" rel="stylesheet" href="/studio/studio.css">
@@ -83,9 +71,9 @@ const CARDS = [
   <PageHead
     eyebrow="Open source"
     title="Code themes"
-    lead="Ten themes for code editors and terminals. Eight are the contrast themes from the Zacess reader: Light, Dark, Yellow on Black, Cream, High Contrast Dark, High Contrast Light, Deep Contrast Dark and Deep Contrast Light, with every text and syntax colour at 7:1 or more. Warm Dark and Warm Light are the gentler pair for anyone who finds high contrast too intense: body text at about 12:1 in warm, earthy colours, with every text and syntax colour at 4.5:1 or more."
+    lead="Ten themes for code editors and terminals. Eight keep every text and syntax colour at 7:1 or more. Warm Dark and Warm Light are a gentler pair at 4.5:1 or more, for anyone who finds high contrast too intense."
   >
-    <p class="themes-status">We build the themes for VS Code, JetBrains IDEs, Obsidian, Neovim, Zed, Sublime Text, Helix, Emacs, Eclipse, Xcode and eight terminals. They are on the <a href="https://marketplace.visualstudio.com/items?itemName=zacess.zacess-themes">VS Code Marketplace</a>, <a href="https://open-vsx.org/extension/zacess/zacess-themes">Open VSX</a>, the <a href="https://plugins.jetbrains.com/plugin/35082-zacess-themes">JetBrains Marketplace</a> and the <a href="https://marketplace.eclipse.org/content/zacess-themes-0">Eclipse Marketplace</a> and in the <a href="https://community.obsidian.md/themes/zacess">Obsidian community directory</a> and the <a href="https://zed.dev/extensions?query=zacess">Zed extension store</a>. Neovim installs them from <a href="https://github.com/zacesshq/zacess.nvim">zacess.nvim</a>. The eight contrast themes are in the <a href="https://github.com/mbadolato/iTerm2-Color-Schemes">iTerm2 Color Schemes</a> collection. Sublime Text, Helix, Emacs, Xcode and the terminals install from the releases page or the <a href={REPO}>themes repository</a>. The <a href="#browser-title">browser themes</a> are in the Chrome Web Store and on Firefox Add-ons.</p>
+    <p class="themes-status">Try them below, then <a href="#install-title">install them</a> in VS Code, JetBrains IDEs, Obsidian, Neovim, Zed, {words(EDITORS.length + TERMINALS.length - 5)} more editors and terminals or <a href="#browser-title">your browser</a>.</p>
   </PageHead>
 
   <section class="playground" aria-labelledby="try-title">
@@ -112,38 +100,43 @@ const CARDS = [
     </div>
   </section>
 
-  <section class="band" aria-labelledby="grid-title">
+  <section class="band" aria-labelledby="which-title">
     <div class="wrap">
-      <h2 id="grid-title">All ten themes</h2>
-      <p class="intro">The chosen language in every theme, so the ten can be compared side by side. The lowest ratio is measured over the selection, the current line and the diff colours, where text is hardest to read. The lowest code colour on the plain background is shown with each theme above.</p>
-      {groups.map(({ sample, blocks }) => (
-        <div class="theme-grid" data-lang={sample.id} hidden={sample.id !== "typescript"}>
-          {blocks.map((b) => {
-            const t = data.themes.find((x) => x.id === b.id)!;
-            return (
-              <figure class={`frame frame-${b.id}`} data-theme={b.id}>
-                <figcaption class="frame-bar">{THEME_NAMES[b.id]}</figcaption>
-                <Fragment set:html={b.html} />
-                <p class="frame-note">{FOR[b.id]}. Lowest contrast {ratio(t.lowest.anySurface.ratio)}.</p>
-              </figure>
-            );
-          })}
-        </div>
-      ))}
-      <h3 id="warm-title" class="warm-title">The gentler Warm pair</h3>
-      <p class="intro">Some people find high contrast too intense: glare, a halo around bright text or eye strain over a long session. Warm Dark and Warm Light are for them. Body text sits at about 12:1 in warm, earthy colours, cream on dark brown and dark brown on warm paper, with amber, rust, olive, teal, muted blue and rose. Every text and syntax colour keeps at least 4.5:1 (WCAG AA) while the other eight themes keep 7:1. Every other check, from the colour vision pairs to the selection, current line and find match, applies to them unchanged.</p>
-      <div class="warm-grid">
-        {WARM.map((w) => (
-          <figure class={`frame frame-${w.id}`}>
-            <img src={`/themes/images/zacess-${w.id}.svg`} width="720" height="530" loading="lazy" alt={w.alt}>
-            <figcaption class="frame-note">{THEME_NAMES[w.id]}</figcaption>
-          </figure>
-        ))}
+      <h2 id="which-title">Which theme is for you</h2>
+      <p class="intro">Each theme was made for someone. The lowest contrast is measured over the selection, the current line and the diff colours, where text is hardest to read.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="which-title">
+        <table>
+          <thead><tr><th scope="col">Theme</th><th scope="col">Made for</th><th scope="col">Lowest contrast</th><th scope="col">Target</th></tr></thead>
+          <tbody>
+            {data.themes.map((t) => (
+              <tr>
+                <th scope="row">{THEME_NAMES[t.id]}</th>
+                <td>{FOR[t.id]}</td>
+                <td>{ratio(t.lowest.anySurface.ratio)}</td>
+                <td>{target(t.id)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="where-title">
+  <section aria-labelledby="switch-title">
+    <div class="wrap">
+      <h2 id="switch-title">Switch from the status bar</h2>
+      <p class="intro">In VS Code and the editors built on it, the name of the theme in use sits in the status bar. Select it to switch between the light and dark theme of a pair. The arrows beside it step to the next pair. The same four commands are in the Command Palette under Zacess Themes, so the keyboard does everything the pointer does.</p>
+      <figure class="demo">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/themes/images/status-bar-button.png">
+          <img src="/themes/images/status-bar-button.gif" width="960" height="540" loading="lazy" alt="VS Code with the Zacess status bar button. Selecting the theme name switches Zacess Dark to Zacess Light. The arrows beside it step on to the Cream, High Contrast, Deep Contrast and Warm themes.">
+        </picture>
+        <figcaption>A 12 second recording that repeats. With reduced motion turned on it is a still picture.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="where-title">
     <div class="wrap">
       <h2 id="where-title">Always know where you are</h2>
       <p class="intro">Contrast is only half of it. In many themes the selection, the line the cursor is on and the current search match are barely lighter than the background, so they are easy to lose. Every Zacess theme makes them stand out and the build measures each one.</p>
@@ -169,7 +162,7 @@ const CARDS = [
     </div>
   </section>
 
-  <section class="band" aria-labelledby="browser-title">
+  <section aria-labelledby="browser-title">
     <div class="wrap">
       <h2 id="browser-title">In your browser</h2>
       <p class="intro">All ten themes also colour Chrome and Firefox: the tab strip, the toolbar, the address bar and the new tab page. Web pages keep their own colours. Text on each part keeps at least 7:1 contrast (4.5:1 in the Warm pair). Edge installs the Chrome themes once Allow extensions from other stores is turned on.</p>
@@ -190,21 +183,24 @@ const CARDS = [
     </div>
   </section>
 
-  <section aria-labelledby="install-title">
+  <section class="band" aria-labelledby="install-title">
     <div class="wrap">
       <h2 id="install-title">Install</h2>
       <p class="intro">Packaged files are attached to each release on the <a href={RELEASES}>releases page</a>. Every editor's files can also be taken straight from the <a href={REPO}>themes repository</a>. The <a href="/docs/install/themes/">install page</a> lists every editor and terminal with its one step.</p>
-      <ul class="features install-cards">
+      <div class="faq install-list">
         {CARDS.map((c) => (
-          <li>
-            <h3>{c.name}</h3>
-            <p class="install-status">{c.status}</p>
-            <p>{c.how}</p>
-            {c.links?.map((l) => <p class="more"><a href={l.url}>{l.label}</a></p>)}
-            <p class="more"><a href={tree(c.path)}>{c.name} files on GitHub</a></p>
-          </li>
+          <details>
+            <summary>{c.name} <span class="install-status">({c.status})</span></summary>
+            <div>
+              <p>{c.how}</p>
+              <ul>
+                {c.links?.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+                <li><a href={tree(c.path)}>{c.name} files on GitHub</a></li>
+              </ul>
+            </div>
+          </details>
         ))}
-      </ul>
+      </div>
       <div class="note">
         <h3>Something hard to read?</h3>
         <p>A contrast or readability problem is a bug. Tell us with the <a href={`${REPO}/issues/new?template=readability.yml`}>readability form on GitHub</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. You never need to share a diagnosis.</p>

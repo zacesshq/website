@@ -7,6 +7,47 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-07
+
+### Added
+
+- A releases page at `/releases/`. It shows the newest release of Zacess Themes, Zacess Scenes,
+  Zacess Games and Zacess Profile in full, with the four before it folded underneath. A new
+  `scripts/sync-releases.mjs` copies the notes from each GitHub release before every build.
+- A "What is new" section on the home page with the newest version of each tool and a link to its
+  release notes. The versions come from the synced release data.
+- The status bar button on `/themes/`: a section with the recording from the themes repository. With
+  reduced motion turned on it shows a still picture in place of the recording.
+- Two screenshots of the reader's browser version, on the home page and on `/features/`.
+- The documentation marks the section being read in "On this page" and shows a thin progress bar
+  along the top of the page.
+- Choosing a colour mode opens the new colours out from the button in a circle. Reduced motion and
+  browsers without view transitions switch in one step.
+- Links that lead on to another page end in an arrow that screen readers skip.
+
+### Changed
+
+- The header has six links in place of nine and now includes Themes. It lines up with the page
+  under it. The footer has 21 links in place of 29, as plain text that underlines on hover and focus.
+- The home page is seven sections in place of nine. The studio comes straight after the hero on a dark
+  band, then the four tools, the reader, how it works, what is new and our promise. The hero shows
+  two real screens beside the words and the tagline is now "Read. Listen. Learn. Code. Your way."
+- The home page and the footer describe every Zacess tool, where they described only the reader.
+- `/themes/` is about a third of its length. A table of who each theme is for replaces the grid of
+  two hundred rendered samples and the Warm preview images, since the studio already shows every
+  theme. The install steps open in place.
+- Section headings are larger and each opens with a short highlighter bar. Cards lose their heavy
+  top border and the page is wider on large screens.
+- The footer's bottom row is the copyright line alone.
+
+### Fixed
+
+- A link to a section of `/themes/`, such as `#install-title`, lands on that section. The studio
+  used to replace the address as the page loaded.
+- The focus ring on a question in the FAQ sits on the question's own box.
+- The FAQ answer on code themes counts ten themes, Xcode and eight terminals.
+- `/themes/` counts the editors and terminals from the data.
+
 ## [1.0.0] - 2026-11-08
 
 ### Added
@@ -159,7 +200,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   search needs, the canonical address of every page and the contrast floors.
 - Routine tidy-up.
 
-[Unreleased]: https://github.com/zacesshq/website/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/zacesshq/website/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/zacesshq/website/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/zacesshq/website/compare/v0.4.0...v1.0.0
 [0.4.0]: https://github.com/zacesshq/website/releases/tag/v0.4.0
 [0.3.0]: https://github.com/zacesshq/website/releases/tag/v0.3.0

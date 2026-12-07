@@ -80,6 +80,10 @@
 .docs-toc li { margin: 0; }
 .docs-toc a { display: block; min-height: 2.75rem; padding: 0.55rem 0.5rem 0.55rem 0.75rem; color: var(--docs-text); text-decoration: none; border-left: 2px solid var(--docs-line); font-size: 0.95rem; line-height: 1.3; }
 .docs-toc a:hover { text-decoration: underline; border-left-color: var(--docs-text); }
+/* the section being read: bold with a thicker bar, so weight and shape carry it as well as colour */
+.docs-toc a[aria-current="location"] { font-weight: 700; border-left: 4px solid var(--docs-text); padding-left: calc(0.75rem - 2px); background: var(--docs-surface-alt); }
+.docs-progress { position: fixed; left: 0; right: 0; top: 0; z-index: 6; height: 3px; background: var(--docs-text); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+@media print { .docs-progress { display: none; } }
 .js .docs-toc h2 { display: none; }
 .js .docs-toc ul { display: none; padding-top: 0.5rem; }
 .js .docs-toc ul.open { display: block; }

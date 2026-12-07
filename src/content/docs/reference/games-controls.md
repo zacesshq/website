@@ -6,11 +6,11 @@ order: 67
 product: "Zacess Games"
 source: "games"
 repo: "zacesshq/games"
-ref: "v1.1.0"
-refLabel: "v1.1.0"
-release: "1.1.0"
+ref: "v1.1.1"
+refLabel: "v1.1.1"
+release: "1.1.1"
 path: "docs/controls.md"
-sourceUrl: "https://github.com/zacesshq/games/blob/v1.1.0/docs/controls.md"
+sourceUrl: "https://github.com/zacesshq/games/blob/v1.1.1/docs/controls.md"
 ---
 
 Every key, command, flag, variable and setting in Zacess Games on one page. Key names follow `Ctrl+C` style. Letters work in upper and lower case alike unless a row says otherwise: in the three typing games every key types exactly what it shows, so there `a` and `A` are different characters. The rules of each game are in [How to play](/docs/games/how-to-play/).
@@ -158,4 +158,4 @@ Sound and music files are made once and kept in `~/Library/Caches/zacess-games` 
 
 ## Level files
 
-Trace, Relay and Learn to Code read their levels from Lua files. Extra files go in `~/.config/zacess/games/trace`, `~/.config/zacess/games/relay` or `~/.config/zacess/games/learn-to-code` (`%APPDATA%\zacess\games` on Windows) and play after the built-in ones. The format is described at the top of each built-in file in [`levels/`](https://github.com/zacesshq/games/tree/v1.1.0/levels/).
+Trace, Relay and Learn to Code read their levels from Lua files. Extra files go in `~/.config/zacess/games/trace`, `~/.config/zacess/games/relay` or `~/.config/zacess/games/learn-to-code` (`%APPDATA%\zacess\games` on Windows) and play after the built-in ones. The format is described at the top of each built-in file in [`levels/`](https://github.com/zacesshq/games/tree/v1.1.1/levels/).

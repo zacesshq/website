@@ -1,5 +1,5 @@
 ---
-import { FOOTER_COLUMNS, SITE } from "../site";
+import { FOOTER_COLUMNS } from "../site";
 const path = Astro.url.pathname;
 // the year the site went up, then the year of the build, written as plain numbers
 const FIRST_YEAR = 2026;
@@ -13,8 +13,7 @@ const years = year > FIRST_YEAR ? `${FIRST_YEAR} to ${year}` : `${FIRST_YEAR}`;
         <img class="logo logo-light" src="/assets/brand/zacess-lockup-light.svg" alt="Zacess" width="110" height="32">
         <img class="logo logo-dark" src="/assets/brand/zacess-lockup-dark.svg" alt="Zacess" width="110" height="32">
         <p class="footer-tagline">Make every page accessible.</p>
-        <p>A free, open-source reader that turns study material into notes in your own reading profile.</p>
-        <p>Said like "success": za-SESS.</p>
+        <p>Free, open-source tools for reading and coding your way: a reader, an accessibility profile, code themes, terminal scenes and games.</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         {FOOTER_COLUMNS.map((col) => (
@@ -30,8 +29,7 @@ const years = year > FIRST_YEAR ? `${FIRST_YEAR} to ${year}` : `${FIRST_YEAR}`;
       </nav>
     </div>
     <div class="footer-bottom">
-      <p>Copyright {years} Zacess. Zacess is free and open source under AGPL-3.0.</p>
-      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p>© {years} Zacess</p>
     </div>
   </div>
 </footer>

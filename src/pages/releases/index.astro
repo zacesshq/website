@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../../components/PageHead.astro";
+
+const TOOLS = [
+  { id: "themes", name: "Zacess Themes", href: "/themes/" },
+  { id: "scenes", name: "Zacess Scenes", href: "/scenes/" },
+  { id: "games", name: "Zacess Games", href: "/games/" },
+  { id: "profile", name: "Zacess Profile", href: "/profile/" },
+];
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// the date as it is said aloud, built from its parts so the build's own time zone never moves it
+const spoken = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const parts = (v: string) => v.split(".").map(Number);
+const newer = (a: string, b: string) => { const x = parts(a), y = parts(b); return y[0] - x[0] || y[1] - x[1] || y[2] - x[2]; };
+
+const entries = await getCollection("releases");
+const groups = await Promise.all(TOOLS.map(async (tool) => ({
+  ...tool,
+  items: await Promise.all(
+    entries.filter((e) => e.data.tool === tool.id).sort((a, b) => newer(a.data.version, b.data.version))
+      .map(async (e) => ({ data: e.data, Content: (await render(e)).Content })),
+  ),
+})));
+---
+<BaseLayout
+  title="Releases"
+  description="What changed in each release of Zacess Themes, Zacess Scenes, Zacess Games and Zacess Profile, newest first, with a link to every release on GitHub."
+>
+  <PageHead
+    eyebrow="Releases"
+    title="What changed and when"
+    lead="The newest releases of each Zacess tool, as their notes were published. Older ones are on GitHub."
+  >
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ul>
+        {groups.map((g) => <li><a href={`#${g.id}`}>{g.name}</a></li>)}
+      </ul>
+    </nav>
+  </PageHead>
+
+  {groups.map((g, i) => (
+    <section id={g.id} class={i % 2 ? "band" : undefined} aria-labelledby={`${g.id}-title`}>
+      <div class="wrap">
+        <h2 id={`${g.id}-title`}>{g.name}</h2>
+        <p class="intro">Version {g.items[0]?.data.version} is the newest. <a href={g.href}>About {g.name}</a>.</p>
+        {g.items.slice(0, 1).map(({ data, Content }) => (
+          <article class="release" aria-labelledby={`${g.id}-latest`}>
+            <h3 id={`${g.id}-latest`}>{data.name} {data.version}</h3>
+            <p class="release-meta">{spoken(data.date)}</p>
+            <Content />
+            <p class="more"><a href={data.url} aria-label={`${data.name} ${data.version} on GitHub`}>This release on GitHub</a></p>
+          </article>
+        ))}
+        {g.items.length > 1 && (
+          <div class="faq release-older">
+            <h3>Earlier releases</h3>
+            {g.items.slice(1).map(({ data, Content }) => (
+              <details>
+                <summary>{data.name} {data.version} <span class="install-status">({spoken(data.date)})</span></summary>
+                <div class="release">
+                  <Content />
+                  <p class="more"><a href={data.url} aria-label={`${data.name} ${data.version} on GitHub`}>This release on GitHub</a></p>
+                </div>
+              </details>
+            ))}
+          </div>
+        )}
+        <p class="more"><a href={`https://github.com/zacesshq/${g.id}/releases`}>Every {g.name} release on GitHub</a></p>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

@@ -24,4 +24,16 @@ const docs = defineCollection({
   }),
 });
 
-export const collections = { docs };
+// the release notes scripts/sync-releases.mjs writes, one file per GitHub release
+const releases = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/releases" }),
+  schema: z.object({
+    tool: z.enum(["themes", "scenes", "games", "profile"]),
+    name: z.string(),
+    version: z.string().regex(/^\d+\.\d+\.\d+$/),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    url: z.string().startsWith("https://github.com/zacesshq/"),
+  }),
+});
+
+export const collections = { docs, releases };

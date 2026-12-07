@@ -6,11 +6,11 @@ order: 65
 product: "Zacess Scenes"
 source: "scenes"
 repo: "zacesshq/scenes"
-ref: "v1.1.0"
-refLabel: "v1.1.0"
-release: "1.1.0"
+ref: "v1.1.1"
+refLabel: "v1.1.1"
+release: "1.1.1"
 path: "docs/usage.md"
-sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.0/docs/usage.md"
+sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.1/docs/usage.md"
 ---
 
 Running a scene on its own: the commands, the keys, every flag and headless rendering. The

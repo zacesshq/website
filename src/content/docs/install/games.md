@@ -6,12 +6,12 @@ order: 3
 product: "Zacess Games"
 source: "games"
 repo: "zacesshq/games"
-ref: "v1.1.0"
-refLabel: "v1.1.0"
-release: "1.1.0"
+ref: "v1.1.1"
+refLabel: "v1.1.1"
+release: "1.1.1"
 path: "README.md"
 heading: "Install"
-sourceUrl: "https://github.com/zacesshq/games/blob/v1.1.0/README.md"
+sourceUrl: "https://github.com/zacesshq/games/blob/v1.1.1/README.md"
 ---
 
 The games are one program, `zacess-games`. Sound is played by the system's own player (`afplay` on
@@ -53,6 +53,6 @@ Each archive has a `.sha256` file beside it and holds the guides as well as the 
 sum, unpack the archive and put `zacess-games` (or `zacess-games.exe`) somewhere on your `PATH`.
 
 ```sh
-shasum -a 256 -c zacess-games-v1.1.0-aarch64-apple-darwin.tar.gz.sha256
-tar -xzf zacess-games-v1.1.0-aarch64-apple-darwin.tar.gz
+shasum -a 256 -c zacess-games-v1.1.1-aarch64-apple-darwin.tar.gz.sha256
+tar -xzf zacess-games-v1.1.1-aarch64-apple-darwin.tar.gz
 ```

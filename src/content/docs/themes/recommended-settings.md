@@ -7,11 +7,11 @@ order: 45
 product: "Zacess Themes"
 source: "themes"
 repo: "zacesshq/themes"
-ref: "v1.0.0"
-refLabel: "v1.0.0"
-release: "1.0.0"
+ref: "v1.3.0"
+refLabel: "v1.3.0"
+release: "1.3.0"
 path: "docs/recommended-settings.md"
-sourceUrl: "https://github.com/zacesshq/themes/blob/v1.0.0/docs/recommended-settings.md"
+sourceUrl: "https://github.com/zacesshq/themes/blob/v1.3.0/docs/recommended-settings.md"
 ---
 
 A theme sets colours, not how an app uses them. These settings get the most out of the Zacess

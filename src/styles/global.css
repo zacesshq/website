@@ -36,7 +36,7 @@ body {
   overflow-wrap: break-word;
 }
 img, svg { max-width: 100%; }
-.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
+.wrap { max-width: 86rem; margin: 0 auto; padding: 0 1rem; }
 @media (min-width: 48rem) { .wrap { padding: 0 2rem; } }
 
 a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
@@ -91,7 +91,7 @@ a:hover { text-decoration-thickness: 0.16em; }
   max-height: calc(100dvh - 4.5rem - env(safe-area-inset-top)); overflow-y: auto;
 }
 .site-nav ul {
-  display: flex; flex-direction: column; list-style: none; margin: 0 auto; max-width: 68rem; font-size: 1.1rem;
+  display: flex; flex-direction: column; list-style: none; margin: 0 auto; max-width: 86rem; font-size: 1.1rem;
   padding: 0.25rem max(1rem, env(safe-area-inset-right)) 0.5rem max(1rem, env(safe-area-inset-left));
 }
 .site-nav li { border-top: 1px solid var(--line); }
@@ -105,12 +105,11 @@ a:hover { text-decoration-thickness: 0.16em; }
 /* the link to the app leaves the site, so it carries an arrow as well as its words */
 .nav-app svg { width: 0.85em; height: 0.85em; margin-left: 0.2rem; vertical-align: -0.05em; }
 
-/* wide screens: logo, centred navigation and the colour mode button on one row. The nine links take
-   about 50rem at 1rem with a 0.95rem gap, so the row needs about 67rem of content to keep them centred
-   with room for the logo on one side and the widest mode name on the other. The header is allowed a
-   wider row than the page (80rem) and the row starts at 76rem, where 72rem of content is left */
-@media (min-width: 76rem) {
-  .site-header .wrap { max-width: 80rem; }
+/* wide screens: logo, centred navigation and the colour mode button on one row. The six links take
+   about 30rem at 1rem with a 1.5rem gap, so the row needs about 52rem of content to keep them centred
+   with room for the logo on one side and the widest mode name on the other. The header keeps the
+   page's own width, so the logo lines up with the content under it. The row starts at 60rem */
+@media (min-width: 60rem) {
   .header-inner { grid-template-columns: 1fr auto 1fr; column-gap: 1rem; }
   .brand img { height: 2.25rem; }
   .theme-control { justify-self: end; }
@@ -118,7 +117,7 @@ a:hover { text-decoration-thickness: 0.16em; }
     .site-menu > .menu-toggle { display: none; }
     .site-menu::details-content { content-visibility: visible; display: block; }
     .site-nav { position: static; border: 0; max-height: none; overflow: visible; }
-    .site-nav ul { flex-direction: row; flex-wrap: nowrap; gap: 0 0.95rem; max-width: none; padding: 0; font-size: 1rem; }
+    .site-nav ul { flex-direction: row; flex-wrap: nowrap; gap: 0 1.5rem; max-width: none; padding: 0; font-size: 1rem; }
     .site-nav li { border-top: 0; }
     .site-nav a { display: inline-block; padding: 0.55rem 0 0.7rem; }
     .site-nav a[aria-current="page"]::after { left: 0; right: 0; top: auto; bottom: 0.2rem; width: auto; height: 0.22rem; }
@@ -154,6 +153,15 @@ a:hover { text-decoration-thickness: 0.16em; }
   background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2.45rem, var(--rule) 2.45rem, var(--rule) 2.5rem);
 }
 .hero { padding: 4.5rem 0 4rem; }
+/* the hero puts two real screens beside the words on a wide screen, so the right half is not left empty */
+.hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+.hero-art { display: none; }
+@media (min-width: 64rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4rem; }
+  .hero-art { display: grid; }
+  .hero-shot { grid-area: 1 / 1; width: 82%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #000000; box-shadow: 0 18px 40px rgb(0 0 0 / 0.18); }
+  .hero-shot + .hero-shot { justify-self: end; margin-top: 38%; }
+}
 .page-head { padding: 3.5rem 0 3rem; border-bottom: 1px solid var(--line); }
 .status { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; font-weight: 700; color: var(--muted); }
 .dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--mark); outline: 2px solid var(--ink); }
@@ -161,7 +169,45 @@ a:hover { text-decoration-thickness: 0.16em; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dot { outline-color: var(--paper); } }
 h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 1.08; margin: 0 0 1.25rem; letter-spacing: -0.02em; max-width: 14ch; }
 .page-head h1 { font-size: clamp(2.1rem, 5.5vw, 3.2rem); max-width: 22ch; }
-.eyebrow { margin: 0 0 0.75rem; font-weight: 700; color: var(--muted); }
+/* a small label above a heading, with a short highlighter bar so it is more than grey text */
+.eyebrow { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.75rem; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.eyebrow::before { content: ""; flex: none; width: 1.75rem; height: 0.5rem; border-radius: 2px; background: var(--mark); outline: 1px solid var(--text); }
+/* one section in the dark colours whatever the mode, so the page changes tone once on the way down.
+   The values are the dark mode's own, already checked at 7:1 */
+.band-dark {
+  --bg: #0d1117; --band: #151b23; --text: #f0f0f0; --muted: #c9ced6; --line: #30363d; --link: #8ab4ff; --focus: #ffd400;
+  background: var(--bg); color: var(--text); color-scheme: dark;
+}
+/* every section heading without its own label opens with a short highlighter bar, so each page
+   carries the brand colour and the sections are easy to find when skimming */
+section > .wrap > h2:first-child::before { content: ""; display: block; width: 2.5rem; height: 0.5rem; margin-bottom: 0.9rem; border-radius: 2px; background: var(--mark); outline: 1px solid var(--text); }
+.shot.wide { max-width: 60rem; margin-bottom: 2.5rem; }
+/* words beside a picture on a wide screen */
+.split { display: grid; gap: 2.5rem; align-items: start; margin-bottom: 2rem; }
+@media (min-width: 64rem) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4rem; } .split .shot { position: sticky; top: 6rem; } }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgb(0 0 0 / 0.14); }
+.shot figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; }
+.plain-list.one { grid-template-columns: minmax(0, 1fr); }
+/* the releases page: each release is its own article with the date beside the name */
+.release { max-width: 52rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+.release > h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); margin-bottom: 0.25rem; }
+.release-meta { margin: 0 0 1rem; color: var(--muted); }
+.release h4 { font-size: 1.1rem; margin: 1.25rem 0 0.4rem; }
+.release li { margin-bottom: 0.45rem; }
+.release code { overflow-wrap: anywhere; }
+.releases + .more { margin-top: 1.5rem; }
+.release-older { max-width: 52rem; margin: 0 0 1.5rem; }
+.release-older > h3 { margin: 0 0 0.75rem; }
+.release-older .release { border-top: 0; padding: 0 1.25rem 0.5rem; max-width: none; }
+.release-older .install-status { font-weight: 400; color: var(--muted); }
+/* the newest version of each tool, one per row */
+.releases { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+.releases li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+.releases li:last-child { border-bottom: 1px solid var(--line); }
+.releases a { display: inline-block; padding: 0.4rem 0; }
+.release-name { font-weight: 700; min-width: 11rem; }
+.release-version { color: var(--muted); margin-right: auto; }
 /* the highlight always sits under ink, never alone on white */
 mark { background: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 88%, transparent 88%); color: var(--ink); padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .lead { font-size: clamp(1.2rem, 2.4vw, 1.4rem); max-width: 40rem; margin: 0 0 0.75rem; }
@@ -177,10 +223,10 @@ mark { background: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark)
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .button.primary { background: var(--mark); color: var(--ink); border-color: var(--mark); } }
 .button:hover { text-decoration: underline; }
 
-section { padding: 4rem 0; }
+section { padding: 5rem 0; }
 .band { background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .band + .band { border-top: 0; }
-h2 { font-size: clamp(1.75rem, 3.6vw, 2.25rem); line-height: 1.2; margin: 0 0 0.75rem; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 2.75rem); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 0.9rem; }
 h3 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 0.4rem; }
 h4 { font-size: 1.05rem; line-height: 1.3; margin: 1rem 0 0.3rem; }
 .intro { color: var(--muted); max-width: 44rem; margin: 0 0 2rem; }
@@ -189,8 +235,12 @@ h4 { font-size: 1.05rem; line-height: 1.3; margin: 1rem 0 0.3rem; }
 .prose h3 { margin-top: 1.75rem; }
 .prose li { margin-bottom: 0.4rem; }
 
-.features { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); }
-.features > li { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.25rem 1rem; border-top: 4px solid var(--text); }
+.features { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.features > li { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem 1.5rem 1.1rem; }
+/* short items with a rule above each one: for lists that need no box */
+.plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+.plain-list > li { border-top: 1px solid var(--line); padding: 1.25rem 0 1rem; }
+.plain-list p { margin: 0 0 0.5rem; max-width: 34rem; }
 .features p, .steps p, .roadmap p, .note p { margin: 0 0 0.5rem; }
 .features ul { margin: 0.25rem 0 0.75rem; padding-left: 1.2rem; }
 .features ul li { margin-bottom: 0.3rem; }
@@ -200,15 +250,15 @@ h4 { font-size: 1.05rem; line-height: 1.3; margin: 1rem 0 0.3rem; }
    stack on a phone, sit image beside text on a tablet, stand two across on a laptop and four across
    on a wide screen */
 .family { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
-.family-card { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--bg); border: 1px solid var(--line); border-top: 4px solid var(--text); border-radius: 10px; overflow: hidden; }
+.family-card { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .family-card:hover { border-color: var(--text); }
 .family-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: left top; background: #000000; border-bottom: 1px solid var(--line); }
 .family-body { display: flex; flex-direction: column; flex: 1; padding: 1.25rem 1.25rem 0.75rem; }
 .family-body p { margin: 0 0 0.5rem; }
 .family-body .more { margin-top: auto; margin-bottom: 0; }
-.family-card .more a::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
+.family-card .more a::before { content: ""; position: absolute; inset: 0; border-radius: 6px; }
 .family-card .more a:focus-visible { outline: none; }
-.family-card .more a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: -3px; }
+.family-card .more a:focus-visible::before { outline: 3px solid var(--focus); outline-offset: -3px; }
 .family-card:hover .more a, .family-card:focus-within .more a { background-size: 100% 100%; color: var(--ink); }
 @media (min-width: 40rem) and (max-width: 55.99rem) {
   .family-card { flex-direction: row; }
@@ -283,7 +333,9 @@ thead th { background: var(--band); }
 /* questions and answers that open in place */
 .faq { max-width: 46rem; }
 .faq details { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); margin: 0 0 0.75rem; }
-.faq summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 700; list-style-position: outside; margin-left: 1.25rem; }
+/* the summary fills the box, so the focus ring sits on the box's own edge */
+.faq summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 700; border-radius: 9px; }
+.faq summary:focus-visible { outline-offset: -3px; }
 .faq details > div { padding: 0 1.25rem 1rem 2.5rem; }
 .faq details > div > p:first-child { margin-top: 0; }
 .faq h2 { margin-top: 2.5rem; }
@@ -352,6 +404,15 @@ thead th { background: var(--band); }
 @media (prefers-reduced-motion: no-preference) {
   .more a, .footer-nav a, .toc a { transition: background-size 0.25s ease, color 0.25s ease; }
 }
+/* a link that leads on to another page carries an arrow, which screen readers skip since the words
+   already name the place. It nudges forward only where a pointer can hover and motion is welcome */
+.more a::after { content: "\2192"; content: "\2192" / ""; display: inline-block; margin-left: 0.4em; text-decoration: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .more a::after { transition: transform 0.2s ease-out; }
+  .more a:hover::after, .family-card:hover .more a::after { transform: translateX(0.25em); }
+}
+/* the colour mode switch draws its own circle (theme.js), so the default cross-fade is off */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 @media (prefers-reduced-motion: no-preference) {
   .js .rise { opacity: 0; transform: translateY(0.75rem); transition: opacity 0.35s ease-out, transform 0.35s ease-out; }
@@ -375,6 +436,9 @@ thead th { background: var(--band); }
   background-clip: content-box;
 }
 .footer-col li { margin: 0; }
+/* a list of links needs no underline to read as links; it comes back on hover and focus */
+.footer-col a { color: var(--text); text-decoration: none; }
+.footer-col a:hover, .footer-col a:focus-visible, .footer-col a[aria-current="page"] { text-decoration: underline; }
 .toc ul { gap: 0 1.5rem; }
 .brand { min-height: 2.75rem; align-items: center; }
 /* below 23rem only the mark of the logo shows; the image is cropped rather than the link, so the
@@ -454,14 +518,12 @@ thead th { background: var(--band); }
 .js .pg-copy-row { display: flex; }
 #pg-copy { min-height: 2.75rem; font: inherit; font-weight: 700; cursor: pointer; }
 .pg-copied { color: var(--muted); }
-.theme-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
-.theme-grid[hidden] { display: none; }
-@media (min-width: 60rem) { .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.warm-title { margin-top: 2.5rem; }
-.warm-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
-@media (min-width: 60rem) { .warm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.warm-grid .frame { margin: 0; }
-.warm-grid img { display: block; width: 100%; height: auto; }
+/* the themes page: one table of who each theme is for, the recorded demo and install steps that open in place */
+.demo { margin: 1.25rem 0 0; max-width: 60rem; }
+.demo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.demo figcaption { margin-top: 0.6rem; color: var(--muted); }
+.install-list { max-width: 52rem; }
+.install-list .install-status { font-weight: 400; color: var(--muted); }
 .install-status { margin: 0 0 0.4rem; font-weight: 700; color: var(--muted); }
 @media (forced-colors: active) {
   .frame, .frame-bar { border-color: CanvasText; }

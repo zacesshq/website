@@ -10,15 +10,14 @@ export const SITE = {
   discussions: "https://github.com/orgs/zacesshq/discussions",
 };
 
+// the header carries the five places a visitor is most likely to want next. Everything else is one
+// click away in the footer, which keeps the row short enough to read at a glance
 export const MAIN_NAV: { href: string; label: string; external?: boolean }[] = [
+  { href: "/about/", label: "About" },
   { href: "/features/", label: "Features" },
-  { href: "/how-it-works/", label: "How it works" },
+  { href: "/themes/", label: "Themes" },
   { href: "/studio/", label: "Studio" },
   { href: "/docs/", label: "Docs" },
-  { href: "/roadmap/", label: "Roadmap" },
-  { href: "/accessibility/", label: "Accessibility" },
-  { href: "/open-source/", label: "Open source" },
-  { href: "/about/", label: "About" },
   { href: SITE.app, label: "Open the app", external: true },
 ];
 
@@ -32,24 +31,16 @@ export const FOOTER_COLUMNS = [
       { href: "/scenes/", label: "Terminal scenes" },
       { href: "/games/", label: "Terminal games" },
       { href: "/studio/", label: "Studio" },
-      { href: "/features/", label: "Features" },
-      { href: "/how-it-works/", label: "How it works" },
-      { href: "/roadmap/", label: "Roadmap" },
-      { href: "/faq/", label: "FAQ" },
     ],
   },
+  // the documentation has its own sidebar, so one link to it stands in for a column of its sections
   {
-    title: "Docs",
+    title: "Learn",
     links: [
+      { href: "/features/", label: "Features" },
+      { href: "/how-it-works/", label: "How it works" },
+      { href: "/faq/", label: "FAQ" },
       { href: "/docs/", label: "Documentation" },
-      { href: "/docs/install/reader/", label: "Install" },
-      { href: "/docs/reader/", label: "Reader" },
-      { href: "/docs/profile/", label: "Profile" },
-      { href: "/docs/scenes/", label: "Scenes" },
-      { href: "/docs/games/", label: "Games" },
-      { href: "/docs/themes/", label: "Themes" },
-      { href: "/docs/contribute/contributing/", label: "Contribute" },
-      { href: "/docs/reference/scenes-cli/", label: "Reference" },
     ],
   },
   {
@@ -59,6 +50,8 @@ export const FOOTER_COLUMNS = [
       { href: "/open-source/", label: "Open source" },
       { href: SITE.discussions, label: "Discussions" },
       { href: SITE.github, label: "GitHub" },
+      { href: "/roadmap/", label: "Roadmap" },
+      { href: "/releases/", label: "Releases" },
     ],
   },
   {

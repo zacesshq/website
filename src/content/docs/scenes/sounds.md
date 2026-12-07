@@ -7,11 +7,11 @@ order: 37
 product: "Zacess Scenes"
 source: "scenes"
 repo: "zacesshq/scenes"
-ref: "v1.1.0"
-refLabel: "v1.1.0"
-release: "1.1.0"
+ref: "v1.1.1"
+refLabel: "v1.1.1"
+release: "1.1.1"
 path: "docs/sounds.md"
-sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.0/docs/sounds.md"
+sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.1/docs/sounds.md"
 ---
 
 The watch and follow modes play a short tone for each change in a build or a command. Any scene

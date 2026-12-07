@@ -6,11 +6,11 @@ order: 47
 product: "Zacess Scenes"
 source: "scenes"
 repo: "zacesshq/scenes"
-ref: "v1.1.0"
-refLabel: "v1.1.0"
-release: "1.1.0"
+ref: "v1.1.1"
+refLabel: "v1.1.1"
+release: "1.1.1"
 path: "docs/lua.md"
-sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.0/docs/lua.md"
+sourceUrl: "https://github.com/zacesshq/scenes/blob/v1.1.1/docs/lua.md"
 ---
 
 Zacess Scenes can run scenes of your own, written in [Lua 5.4](https://www.lua.org/manual/5.4/).
@@ -51,7 +51,7 @@ zacess-scenes watch --scene pond
 ```
 
 A finished example, a paper lantern swaying over still water, is in
-[examples/scenes/lantern.lua](https://github.com/zacesshq/scenes/blob/v1.1.0/examples/scenes/lantern.lua). Copy it into the scenes folder to run
+[examples/scenes/lantern.lua](https://github.com/zacesshq/scenes/blob/v1.1.1/examples/scenes/lantern.lua). Copy it into the scenes folder to run
 it.
 
 ## The script

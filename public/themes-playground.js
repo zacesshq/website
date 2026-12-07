@@ -1,7 +1,6 @@
 // the code themes playground: the studio above (src/components/Studio.astro) chooses the theme and
-// the language. This script follows it: it shows the chosen theme's contrast figures, shows the side
-// by side grid for the chosen language and copies the sample on screen. Without this script the page
-// shows Zacess Light with TypeScript, Light's figures and the TypeScript grid
+// the language. This script follows it: it shows the chosen theme's contrast figures and copies the sample on
+// screen. Without this script the page shows Zacess Light with TypeScript and Light's figures
 (function () {
   var studio = document.getElementById("themes-studio");
   if (!studio) return;
@@ -11,7 +10,6 @@
   function follow(theme, lang) {
     if (!theme || !lang) return;
     [].forEach.call(document.querySelectorAll(".pg-info"), function (dl) { dl.hidden = dl.getAttribute("data-theme") !== theme; });
-    [].forEach.call(document.querySelectorAll(".theme-grid"), function (g) { g.hidden = g.getAttribute("data-lang") !== lang; });
     if (copied) copied.textContent = "";
   }
   studio.addEventListener("studio:change", function (e) { follow(e.detail.theme, e.detail.item); });

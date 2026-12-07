@@ -16,13 +16,14 @@
 // GITHUB_TOKEN, when set, lifts the API rate limit.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { latestTag as latest, raw as fetchRaw } from "./lib/release.mjs";
+import { latestTag as latest, raw as fetchRaw, rawBytes } from "./lib/release.mjs";
 
 const REPO = "zacesshq/themes";
 const DATA = new URL("../src/data/", import.meta.url).pathname;
-// the homepage card for the themes shows the first, the one the scene and game stills use; the themes
-// page shows the Warm pair in the section that explains their gentler floor
-const PREVIEWS = ["deep-contrast-dark", "warm-dark", "warm-light"];
+// the homepage card for the themes shows this one, the theme the scene and game stills use
+const PREVIEWS = ["deep-contrast-dark"];
+// the recording of the status bar button on the themes page, with the still shown when motion is reduced
+const DEMOS = ["status-bar-button.gif", "status-bar-button.png"];
 const IMAGES = new URL("../public/themes/images/", import.meta.url).pathname;
 const strict = process.argv.includes("--strict");
 const latestTag = () => latest(REPO, "THEMES_TAG");
@@ -58,16 +59,19 @@ async function sync() {
     return [name, body];
   }));
 
+  const demos = await Promise.all(DEMOS.map(async (name) => [name, await rawBytes(REPO, tag, `assets/demo/${name}`)]));
+
   // written only once everything has downloaded and parsed, so a failure never leaves a mix
   const files = { "themes.json": text, ...Object.fromEntries(Object.entries(editorThemes).map(([n, b]) => [`themes/${n}`, b])) };
   const paths = Object.entries(files).map(([name, body]) => [join(DATA, name), body]);
   mkdirSync(IMAGES, { recursive: true });
-  for (const [name, body] of previews) paths.push([join(IMAGES, name), body]);
+  for (const [name, body] of [...previews, ...demos]) paths.push([join(IMAGES, name), body]);
   let changed = 0;
   for (const [path, body] of paths) {
     let current = null;
-    try { current = readFileSync(path, "utf8"); } catch {}
-    if (current !== body) { writeFileSync(path, body); changed++; }
+    const binary = Buffer.isBuffer(body);
+    try { current = readFileSync(path, binary ? undefined : "utf8"); } catch {}
+    if (binary ? !(current && body.equals(current)) : current !== body) { writeFileSync(path, body); changed++; }
   }
   const known = new Set(Object.keys(editorThemes));
   const extra = readdirSync(join(DATA, "themes")).filter((f) => f.endsWith("-color-theme.json") && !known.has(f));

@@ -7,6 +7,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Contributing, security, support and accessibility guides, issue forms for bugs and accessibility barriers, a pull request template and monthly Dependabot updates.
+
 ## [1.1.0] - 2026-12-07
 
 ### Added
@@ -156,8 +160,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The homepage's More from Zacess cards stand two across on a laptop and four across on a wide
   screen.
-- The Copy button on every code block sits beside the first line instead of above the code, and
-  long lines wrap around it rather than scroll sideways under it.
+- The Copy button on every code block sits beside the first line instead of above the code. Long
+  lines wrap around it rather than scroll sideways under it.
 
 ## [0.3.0] - 2026-11-03
 

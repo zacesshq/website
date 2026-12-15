@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A problem with a Zacess product
+    url: https://github.com/orgs/zacesshq/repositories
+    about: Report it in that product's repository. This one is for zacess.com itself.
+  - name: Questions and ideas
+    url: https://github.com/orgs/zacesshq/discussions
+    about: Questions, ideas and feedback go to Discussions.
+  - name: Report a vulnerability
+    url: https://github.com/zacesshq/website/security/advisories/new
+    about: Report security issues privately, never in a public issue or discussion.

@@ -24,6 +24,10 @@ updates:
     labels: ["dependencies"]
     commit-message:
       prefix: chore
+    # @astrojs/check only accepts TypeScript 5 and 6, so major TypeScript updates wait until it supports 7
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       site:
         patterns: ["*"]

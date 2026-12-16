@@ -1,0 +1,1577 @@
+[
+  {
+    "mode": "dark",
+    "foreground": "text",
+    "background": "bg",
+    "ratio": 16.60622126289795,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "muted",
+    "background": "bg",
+    "ratio": 11.970308261285094,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "link",
+    "background": "bg",
+    "ratio": 9.059633361075424,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "focus",
+    "background": "bg",
+    "ratio": 13.219659530410931,
+    "floor": 3.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "text",
+    "background": "band",
+    "ratio": 15.192433857966558,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "muted",
+    "background": "band",
+    "ratio": 10.951203987950985,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "link",
+    "background": "band",
+    "ratio": 8.288332332598733,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "focus",
+    "background": "band",
+    "ratio": 12.094190476031088,
+    "floor": 3.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink",
+    "background": "mark",
+    "ratio": 13.190621410874348,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink",
+    "background": "paper",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-0",
+    "background": "mark",
+    "ratio": 14.669393386365233,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-0",
+    "background": "paper",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-10",
+    "background": "mark",
+    "ratio": 14.407018258725001,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-10",
+    "background": "paper",
+    "ratio": 20.62439635127884,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-100",
+    "background": "bg",
+    "ratio": 18.924630543800298,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-100",
+    "background": "band",
+    "ratio": 17.31346302517989,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-100",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-20",
+    "background": "mark",
+    "ratio": 12.640973920601189,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-20",
+    "background": "paper",
+    "ratio": 18.096211979655724,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-30",
+    "background": "mark",
+    "ratio": 9.486047739102833,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-30",
+    "background": "paper",
+    "ratio": 13.579770974464187,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-40",
+    "background": "paper",
+    "ratio": 9.146081206980885,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-70",
+    "background": "bg",
+    "ratio": 7.063653043983211,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-70",
+    "background": "ink",
+    "ratio": 7.048137122337553,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-80",
+    "background": "bg",
+    "ratio": 10.181769623730355,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-80",
+    "background": "band",
+    "ratio": 9.31493439215938,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-80",
+    "background": "ink",
+    "ratio": 10.159404490744313,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-90",
+    "background": "bg",
+    "ratio": 14.066601104905612,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-90",
+    "background": "band",
+    "ratio": 12.869026824913208,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "ink-90",
+    "background": "ink",
+    "ratio": 14.035702605332455,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-0",
+    "background": "mark",
+    "ratio": 14.669393386365233,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-0",
+    "background": "paper",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-10",
+    "background": "mark",
+    "ratio": 14.389123004097597,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-10",
+    "background": "paper",
+    "ratio": 20.59877836304459,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-100",
+    "background": "bg",
+    "ratio": 18.924630543800298,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-100",
+    "background": "band",
+    "ratio": 17.31346302517989,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-100",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-20",
+    "background": "mark",
+    "ratio": 12.682749486506857,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-20",
+    "background": "paper",
+    "ratio": 18.15601587617093,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-30",
+    "background": "mark",
+    "ratio": 9.503949192020464,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-30",
+    "background": "paper",
+    "ratio": 13.605397835873443,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-40",
+    "background": "paper",
+    "ratio": 9.243973811558812,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-70",
+    "background": "bg",
+    "ratio": 7.113552335822474,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-70",
+    "background": "ink",
+    "ratio": 7.097926806089113,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-80",
+    "background": "bg",
+    "ratio": 10.086846946070338,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-80",
+    "background": "band",
+    "ratio": 9.228093052450575,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-80",
+    "background": "ink",
+    "ratio": 10.064690318912627,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-90",
+    "background": "bg",
+    "ratio": 14.088516541729273,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-90",
+    "background": "band",
+    "ratio": 12.889076468907522,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "mark-90",
+    "background": "ink",
+    "ratio": 14.057569903013597,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-0",
+    "background": "mark",
+    "ratio": 14.669393386365233,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-0",
+    "background": "paper",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-10",
+    "background": "mark",
+    "ratio": 14.407018258725001,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-10",
+    "background": "paper",
+    "ratio": 20.62439635127884,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-100",
+    "background": "bg",
+    "ratio": 18.924630543800298,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-100",
+    "background": "band",
+    "ratio": 17.31346302517989,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-100",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-20",
+    "background": "mark",
+    "ratio": 12.640973920601189,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-20",
+    "background": "paper",
+    "ratio": 18.096211979655724,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-30",
+    "background": "mark",
+    "ratio": 9.486047739102833,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-30",
+    "background": "paper",
+    "ratio": 13.579770974464187,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-40",
+    "background": "paper",
+    "ratio": 9.146081206980885,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-70",
+    "background": "bg",
+    "ratio": 7.063653043983211,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-70",
+    "background": "ink",
+    "ratio": 7.048137122337553,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-80",
+    "background": "bg",
+    "ratio": 10.181769623730355,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-80",
+    "background": "band",
+    "ratio": 9.31493439215938,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-80",
+    "background": "ink",
+    "ratio": 10.159404490744313,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-90",
+    "background": "bg",
+    "ratio": 14.066601104905612,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-90",
+    "background": "band",
+    "ratio": 12.869026824913208,
+    "floor": 7.0
+  },
+  {
+    "mode": "dark",
+    "foreground": "paper-90",
+    "background": "ink",
+    "ratio": 14.035702605332455,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "text",
+    "background": "bg",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "muted",
+    "background": "bg",
+    "ratio": 13.344131248393023,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "link",
+    "background": "bg",
+    "ratio": 14.669393386365233,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "focus",
+    "background": "bg",
+    "ratio": 14.669393386365233,
+    "floor": 3.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "text",
+    "background": "band",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "muted",
+    "background": "band",
+    "ratio": 13.344131248393023,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "link",
+    "background": "band",
+    "ratio": 14.669393386365233,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "focus",
+    "background": "band",
+    "ratio": 14.669393386365233,
+    "floor": 3.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink",
+    "background": "mark",
+    "ratio": 13.190621410874348,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink",
+    "background": "paper",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-0",
+    "background": "mark",
+    "ratio": 14.669393386365233,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-0",
+    "background": "paper",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-10",
+    "background": "mark",
+    "ratio": 14.407018258725001,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-10",
+    "background": "paper",
+    "ratio": 20.62439635127884,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-100",
+    "background": "bg",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-100",
+    "background": "band",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-100",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-20",
+    "background": "mark",
+    "ratio": 12.640973920601189,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-20",
+    "background": "paper",
+    "ratio": 18.096211979655724,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-30",
+    "background": "mark",
+    "ratio": 9.486047739102833,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-30",
+    "background": "paper",
+    "ratio": 13.579770974464187,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-40",
+    "background": "paper",
+    "ratio": 9.146081206980885,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-70",
+    "background": "bg",
+    "ratio": 7.838288498173218,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-70",
+    "background": "band",
+    "ratio": 7.838288498173218,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-70",
+    "background": "ink",
+    "ratio": 7.048137122337553,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-80",
+    "background": "bg",
+    "ratio": 11.298353307530428,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-80",
+    "background": "band",
+    "ratio": 11.298353307530428,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-80",
+    "background": "ink",
+    "ratio": 10.159404490744313,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-90",
+    "background": "bg",
+    "ratio": 15.609214801807074,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-90",
+    "background": "band",
+    "ratio": 15.609214801807074,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "ink-90",
+    "background": "ink",
+    "ratio": 14.035702605332455,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-0",
+    "background": "mark",
+    "ratio": 14.669393386365233,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-0",
+    "background": "paper",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-10",
+    "background": "mark",
+    "ratio": 14.389123004097597,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-10",
+    "background": "paper",
+    "ratio": 20.59877836304459,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-100",
+    "background": "bg",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-100",
+    "background": "band",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-100",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-20",
+    "background": "mark",
+    "ratio": 12.682749486506857,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-20",
+    "background": "paper",
+    "ratio": 18.15601587617093,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-30",
+    "background": "mark",
+    "ratio": 9.503949192020464,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-30",
+    "background": "paper",
+    "ratio": 13.605397835873443,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-40",
+    "background": "paper",
+    "ratio": 9.243973811558812,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-70",
+    "background": "bg",
+    "ratio": 7.893659995450231,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-70",
+    "background": "band",
+    "ratio": 7.893659995450231,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-70",
+    "background": "ink",
+    "ratio": 7.097926806089113,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-80",
+    "background": "bg",
+    "ratio": 11.193020935189168,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-80",
+    "background": "band",
+    "ratio": 11.193020935189168,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-80",
+    "background": "ink",
+    "ratio": 10.064690318912627,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-90",
+    "background": "bg",
+    "ratio": 15.633533594833532,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-90",
+    "background": "band",
+    "ratio": 15.633533594833532,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "mark-90",
+    "background": "ink",
+    "ratio": 14.057569903013597,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-0",
+    "background": "mark",
+    "ratio": 14.669393386365233,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-0",
+    "background": "paper",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-10",
+    "background": "mark",
+    "ratio": 14.407018258725001,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-10",
+    "background": "paper",
+    "ratio": 20.62439635127884,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-100",
+    "background": "bg",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-100",
+    "background": "band",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-100",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-20",
+    "background": "mark",
+    "ratio": 12.640973920601189,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-20",
+    "background": "paper",
+    "ratio": 18.096211979655724,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-30",
+    "background": "mark",
+    "ratio": 9.486047739102833,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-30",
+    "background": "paper",
+    "ratio": 13.579770974464187,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-40",
+    "background": "paper",
+    "ratio": 9.146081206980885,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-70",
+    "background": "bg",
+    "ratio": 7.838288498173218,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-70",
+    "background": "band",
+    "ratio": 7.838288498173218,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-70",
+    "background": "ink",
+    "ratio": 7.048137122337553,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-80",
+    "background": "bg",
+    "ratio": 11.298353307530428,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-80",
+    "background": "band",
+    "ratio": 11.298353307530428,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-80",
+    "background": "ink",
+    "ratio": 10.159404490744313,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-90",
+    "background": "bg",
+    "ratio": 15.609214801807074,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-90",
+    "background": "band",
+    "ratio": 15.609214801807074,
+    "floor": 7.0
+  },
+  {
+    "mode": "high-contrast",
+    "foreground": "paper-90",
+    "background": "ink",
+    "ratio": 14.035702605332455,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "text",
+    "background": "bg",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "muted",
+    "background": "bg",
+    "ratio": 10.862246544121685,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "link",
+    "background": "bg",
+    "ratio": 8.595742214560733,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "focus",
+    "background": "bg",
+    "ratio": 18.883060964594996,
+    "floor": 3.0
+  },
+  {
+    "mode": "light",
+    "foreground": "text",
+    "background": "band",
+    "ratio": 17.28754982505341,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "muted",
+    "background": "band",
+    "ratio": 9.944448556068377,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "link",
+    "background": "band",
+    "ratio": 7.8694509378618,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "focus",
+    "background": "band",
+    "ratio": 17.28754982505341,
+    "floor": 3.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink",
+    "background": "mark",
+    "ratio": 13.190621410874348,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink",
+    "background": "paper",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-0",
+    "background": "bg",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-0",
+    "background": "band",
+    "ratio": 19.225619564900242,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-0",
+    "background": "mark",
+    "ratio": 14.669393386365233,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-0",
+    "background": "paper",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-10",
+    "background": "bg",
+    "ratio": 20.62439635127884,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-10",
+    "background": "band",
+    "ratio": 18.881752285971604,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-10",
+    "background": "mark",
+    "ratio": 14.407018258725001,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-10",
+    "background": "paper",
+    "ratio": 20.62439635127884,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-100",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-20",
+    "background": "bg",
+    "ratio": 18.096211979655724,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-20",
+    "background": "band",
+    "ratio": 16.567185099364348,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-20",
+    "background": "mark",
+    "ratio": 12.640973920601189,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-20",
+    "background": "paper",
+    "ratio": 18.096211979655724,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-30",
+    "background": "bg",
+    "ratio": 13.579770974464187,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-30",
+    "background": "band",
+    "ratio": 12.432357644453482,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-30",
+    "background": "mark",
+    "ratio": 9.486047739102833,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-30",
+    "background": "paper",
+    "ratio": 13.579770974464187,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-40",
+    "background": "bg",
+    "ratio": 9.146081206980885,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-40",
+    "background": "band",
+    "ratio": 8.373289418814197,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-40",
+    "background": "paper",
+    "ratio": 9.146081206980885,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-70",
+    "background": "ink",
+    "ratio": 7.048137122337553,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-80",
+    "background": "ink",
+    "ratio": 10.159404490744313,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "ink-90",
+    "background": "ink",
+    "ratio": 14.035702605332455,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-0",
+    "background": "bg",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-0",
+    "background": "band",
+    "ratio": 19.225619564900242,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-0",
+    "background": "mark",
+    "ratio": 14.669393386365233,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-0",
+    "background": "paper",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-10",
+    "background": "bg",
+    "ratio": 20.59877836304459,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-10",
+    "background": "band",
+    "ratio": 18.858298871885424,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-10",
+    "background": "mark",
+    "ratio": 14.389123004097597,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-10",
+    "background": "paper",
+    "ratio": 20.59877836304459,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-100",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-20",
+    "background": "bg",
+    "ratio": 18.15601587617093,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-20",
+    "background": "band",
+    "ratio": 16.62193590712149,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-20",
+    "background": "mark",
+    "ratio": 12.682749486506857,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-20",
+    "background": "paper",
+    "ratio": 18.15601587617093,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-30",
+    "background": "bg",
+    "ratio": 13.605397835873443,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-30",
+    "background": "band",
+    "ratio": 12.455819181981902,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-30",
+    "background": "mark",
+    "ratio": 9.503949192020464,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-30",
+    "background": "paper",
+    "ratio": 13.605397835873443,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-40",
+    "background": "bg",
+    "ratio": 9.243973811558812,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-40",
+    "background": "band",
+    "ratio": 8.46291065566336,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-40",
+    "background": "paper",
+    "ratio": 9.243973811558812,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-70",
+    "background": "ink",
+    "ratio": 7.097926806089113,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-80",
+    "background": "ink",
+    "ratio": 10.064690318912627,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "mark-90",
+    "background": "ink",
+    "ratio": 14.057569903013597,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-0",
+    "background": "bg",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-0",
+    "background": "band",
+    "ratio": 19.225619564900242,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-0",
+    "background": "mark",
+    "ratio": 14.669393386365233,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-0",
+    "background": "paper",
+    "ratio": 21.0,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-10",
+    "background": "bg",
+    "ratio": 20.62439635127884,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-10",
+    "background": "band",
+    "ratio": 18.881752285971604,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-10",
+    "background": "mark",
+    "ratio": 14.407018258725001,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-10",
+    "background": "paper",
+    "ratio": 20.62439635127884,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-100",
+    "background": "ink",
+    "ratio": 18.883060964594996,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-20",
+    "background": "bg",
+    "ratio": 18.096211979655724,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-20",
+    "background": "band",
+    "ratio": 16.567185099364348,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-20",
+    "background": "mark",
+    "ratio": 12.640973920601189,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-20",
+    "background": "paper",
+    "ratio": 18.096211979655724,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-30",
+    "background": "bg",
+    "ratio": 13.579770974464187,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-30",
+    "background": "band",
+    "ratio": 12.432357644453482,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-30",
+    "background": "mark",
+    "ratio": 9.486047739102833,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-30",
+    "background": "paper",
+    "ratio": 13.579770974464187,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-40",
+    "background": "bg",
+    "ratio": 9.146081206980885,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-40",
+    "background": "band",
+    "ratio": 8.373289418814197,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-40",
+    "background": "paper",
+    "ratio": 9.146081206980885,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-70",
+    "background": "ink",
+    "ratio": 7.048137122337553,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-80",
+    "background": "ink",
+    "ratio": 10.159404490744313,
+    "floor": 7.0
+  },
+  {
+    "mode": "light",
+    "foreground": "paper-90",
+    "background": "ink",
+    "ratio": 14.035702605332455,
+    "floor": 7.0
+  }
+]

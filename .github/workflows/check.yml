@@ -23,6 +23,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # recalculates every colour pair from the three brand colours, so a hand edit or a pair below its contrast floor stops here
+      - name: Check the site palette
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/zacess-tokengen" https://github.com/zacesshq/checks/releases/download/v0.2.0/zacess-tokengen-linux-x64
+          echo "f6c19ffab2c4e8f250ca56b953b8c5389469766a7e0cc13a1c9129c0f8601280  $RUNNER_TEMP/zacess-tokengen" | sha256sum -c
+          chmod +x "$RUNNER_TEMP/zacess-tokengen"
+          "$RUNNER_TEMP/zacess-tokengen" '#111111' '#ffffff' '#ffd400' --preset zacess --out src/styles/palette --check
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24

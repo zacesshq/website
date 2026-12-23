@@ -15,6 +15,7 @@ import { join } from "node:path";
 import { get, headers, isLocal, SEMVER } from "./lib/release.mjs";
 
 const TOOLS = [
+  { repo: "zacesshq/zacess", id: "zacess", name: "Zacess app" },
   { repo: "zacesshq/themes", id: "themes", name: "Zacess Themes" },
   { repo: "zacesshq/scenes", id: "scenes", name: "Zacess Scenes" },
   { repo: "zacesshq/games", id: "games", name: "Zacess Games" },

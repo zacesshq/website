@@ -1,32 +1,29 @@
-import { SECTIONS, GROUPS, PAGES, SOURCES } from "../../scripts/docs-manifest.mjs";
+import { SECTIONS, GROUPS, PAGES, SOURCES, MENU_NAMES } from "../../scripts/docs-manifest.mjs";
 
-// the sidebar, built from the manifest the sync script reads, so the order of the pages and the
-// sections is decided in one place. A page the sync skipped (a file not written yet) is left out
-export interface NavLink { href: string; label: string; children?: NavLink[] }
-export interface NavSection { id: string; title: string; summary: string; links: NavLink[] }
+// the menu, built from the manifest the sync script reads. The order of the pages and the sections
+// is decided in that one place. A page the sync skipped (a file not written yet) is left out
+export interface NavLink { href: string; label: string }
+export interface NavGroup {
+  id: string;
+  title: string;
+  summary: string;
+  /** a product has a page of its own that lists the rest */
+  href?: string;
+  links: NavLink[];
+}
 
 export const DOCS_HOME = "/docs/";
 export const hrefFor = (slug: string) => `${DOCS_HOME}${slug}/`;
 
 export { SECTIONS, GROUPS, PAGES, SOURCES };
 
-/** titles come from the synced pages, keyed by slug */
-export function docsNav(titles: Map<string, string>): NavSection[] {
-  const link = (slug: string): NavLink | null => {
-    const label = titles.get(slug);
-    return label ? { href: hrefFor(slug), label } : null;
-  };
-  return SECTIONS.map((section) => {
-    let links: NavLink[];
-    if (section.id === "use") {
-      links = GROUPS.map((group) => ({
-        href: hrefFor(group.id),
-        label: group.title,
-        children: PAGES.filter((p) => p.section === "use" && p.group === group.id).map((p) => link(p.slug)).filter((l): l is NavLink => l !== null),
-      }));
-    } else {
-      links = PAGES.filter((p) => p.section === section.id).map((p) => link(p.slug)).filter((l): l is NavLink => l !== null);
-    }
-    return { id: section.id, title: section.title, summary: section.summary, links };
-  });
+/** one flat run of groups: the products stand beside the other sections and every page is one fold
+    away. Titles come from the synced pages, keyed by slug */
+export function docsGroups(titles: Map<string, string>): NavGroup[] {
+  const links = (wanted: (page: (typeof PAGES)[number]) => boolean): NavLink[] => PAGES
+    .filter((page) => wanted(page) && titles.has(page.slug))
+    .map((page) => ({ href: hrefFor(page.slug), label: MENU_NAMES[page.slug] ?? titles.get(page.slug) ?? "" }));
+  return SECTIONS.flatMap((section): NavGroup[] => (section.id === "use"
+    ? GROUPS.map((group) => ({ ...group, href: hrefFor(group.id), links: links((page) => page.section === "use" && page.group === group.id) }))
+    : [{ ...section, links: links((page) => page.section === section.id) }]));
 }

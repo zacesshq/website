@@ -7,11 +7,11 @@ order: 33
 product: "Zacess Profile"
 source: "profile"
 repo: "zacesshq/profile"
-ref: "v1.0.1"
-refLabel: "v1.0.1"
-release: "1.0.1"
+ref: "v1.1.0"
+refLabel: "v1.1.0"
+release: "1.1.0"
 path: "ACCESSIBILITY.md"
-sourceUrl: "https://github.com/zacesshq/profile/blob/v1.0.1/ACCESSIBILITY.md"
+sourceUrl: "https://github.com/zacesshq/profile/blob/v1.1.0/ACCESSIBILITY.md"
 ---
 
 Zacess Profile exists so that a person's reading needs are written down once and kept everywhere.
@@ -71,7 +71,7 @@ starter profile drops below 7:1.
 | Zacess Deep Contrast Dark | 21.00:1 | 8.49:1 (property on panels) | 7.63:1 (information on panels) | 4.60:1 (property on a soft selection) | 9.01:1 | 19.55:1 |
 | Zacess Deep Contrast Light | 21.00:1 | 7.71:1 (number) | 7.00:1 (link) | 4.88:1 (link on the current line) | 7.47:1 | 21.00:1 |
 | Zacess Warm Dark | 11.77:1 | 7.19:1 (type on panels) | 7.59:1 (error on panels) | 4.63:1 (type on a soft selection) | 7.93:1 | 11.44:1 |
-| Zacess Warm Light | 12.50:1 | 5.25:1 (attribute on panels) | 5.75:1 (warning on panels) | 4.50:1 (attribute on a soft selection) | 6.50:1 | 11.42:1 |
+| Zacess Warm Light | 12.50:1 | 6.07:1 (added on panels) | 5.75:1 (warning on panels) | 4.50:1 (added on a soft selection) | 6.50:1 | 11.42:1 |
 
 | Profile | Lowest border, focus ring or selection block | Lowest terminal colour | Current line from the background (OKLab) |
 | --- | --- | --- | --- |
@@ -100,7 +100,7 @@ rest join roles with different font styles.
 | Zacess Deep Contrast Dark | 0.055 (string and number) | 0.054 (string and invalid, deuteranopia) |
 | Zacess Deep Contrast Light | 0.053 (added and changed) | 0.056 (type and property, tritanopia) |
 | Zacess Warm Dark | 0.053 (number and operator) | 0.057 (number and operator, tritanopia) |
-| Zacess Warm Light | 0.053 (function and string) | 0.043 (property and string, tritanopia) |
+| Zacess Warm Light | 0.050 (function and type) | 0.042 (added and changed, tritanopia) |
 
 > **Note**
 >
@@ -164,7 +164,7 @@ blinking on. When `cursor_size` is missing or `standard` the app keeps its own c
   module ran under LuaJIT. The VS Code and Alacritty output parse as JSON and TOML in the tests.
 - Terminal colours are not yet checked against the default text in tone and under each simulation,
   as the Zacess themes check them. That needs the spec to say which slots stand for the default
-  text. See [ROADMAP.md](https://github.com/zacesshq/profile/blob/v1.0.1/ROADMAP.md).
+  text. See [ROADMAP.md](https://github.com/zacesshq/profile/blob/v1.1.0/ROADMAP.md).
 - On a mid grey the band of lightness left above the text floor is too narrow for four
   regular-style syntax roles to sit 0.05 apart in tone, so `derive` names the paired roles and the
   background instead of choosing colours. In a sweep of greys and tinted greys this happened from
@@ -186,7 +186,7 @@ blinking on. When `cursor_size` is missing or `standard` the app keeps its own c
   whenever the text floor is 7:1 or more. Read every line before running it.
 - The browser extension's styles are page styles marked important, so a page's own important rule
   that is more specific or comes later can still win, for example one that removes focus outlines.
-  Moving them to the browser's user style level is on the [roadmap](https://github.com/zacesshq/profile/blob/v1.0.1/ROADMAP.md).
+  Moving them to the browser's user style level is on the [roadmap](https://github.com/zacesshq/profile/blob/v1.1.0/ROADMAP.md).
 - With the colours applied, every element's own background is cleared so the profile background
   shows through. A fixed header, a tooltip or a menu without a dialog, menu or listbox role then
   sits over the page text with no panel behind it. Text over a background image keeps the

@@ -5,6 +5,7 @@ import themes from "../data/themes.json";
 import scenes from "../data/scenes.json";
 import games from "../data/games.json";
 import profile from "../data/profile.json";
+import { getCollection } from "astro:content";
 import { EDITORS, TERMINALS } from "../data/theme-targets";
 import { words, cap } from "../lib/words";
 import Studio from "../components/Studio.astro";
@@ -56,8 +57,23 @@ const FAMILY = [
     alt: games.menu.alt,
   },
 ];
+// the scenes at the top of the page take turns (public/hero-scenes.js). Only the first is in the page
+// itself. One description covers the set and a screen reader is not told of every change
+const HERO_SCENES = [
+  { id: "cat-nap", shows: "a cat asleep beside a bookshelf" },
+  { id: "sea", shows: "a sea full of fish" },
+  { id: "garden", shows: "a flower garden" },
+  { id: "countryside", shows: "a steam train" },
+  { id: "winter-cabin", shows: "a cabin in the snow" },
+  { id: "orbit", shows: "a ringed planet" },
+];
+for (const { id } of HERO_SCENES) if (!scenes.scenes.some((s) => s.id === id)) throw new Error(`the home page shows the scene ${id}, which this release of the scenes does not have`);
+const heroShows = HERO_SCENES.map((s) => s.shows);
 // the newest release of each tool, read from the synced release data so the versions stay true
+const app = (await getCollection("releases")).filter((r) => r.data.tool === "zacess").map((r) => r.data.version)
+  .sort((a, b) => b.localeCompare(a, "en", { numeric: true }))[0];
 const RELEASES = [
+  { name: "Zacess app", version: app, repo: "zacess", href: SITE.app },
   { name: "Zacess Themes", version: themes.version, repo: "themes", href: "/themes/" },
   { name: "Zacess Scenes", version: scenes.version, repo: "scenes", href: "/scenes/" },
   { name: "Zacess Games", version: games.version, repo: "games", href: "/games/" },
@@ -66,27 +82,33 @@ const RELEASES = [
 ---
 <BaseLayout
   title="Zacess: make every page accessible"
-  description="Zacess is a free, open-source reader that turns slides, PDFs, handouts, whiteboards and web pages into notes in your own reading profile, plus an accessibility profile, code themes, terminal scenes and games in the same high contrast colours."
+  description="Zacess is a free, open-source app that opens slides, PDFs, letters, whiteboards and web pages in your own reading profile and reads them aloud, plus an accessibility profile, code themes, terminal scenes and games in the same high contrast colours."
 >
   <link slot="head" rel="stylesheet" href="/studio/studio.css">
   <link slot="head" rel="stylesheet" href="/studio/themes.css">
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div>
-      <p class="status"><span class="dot" aria-hidden="true"></span>Pre-release: an early browser version is open to try</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Early version: open to use in your browser today</p>
       <h1 id="hero-title">Make every page <mark>accessible.</mark></h1>
-      <p class="lead">Free, open-source tools for reading and coding your way. A reader turns slides, PDFs and web pages into notes in your own reading profile. The same checked colours carry into code themes for {words(EDITORS.length + TERMINALS.length)} editors and terminals, an accessibility profile, terminal scenes and games.</p>
+      <p class="lead">Free, open-source tools for reading and coding your way. The app opens slides, PDFs, photos and web pages in your own reading profile and reads them aloud. The same checked colours carry into code themes for {words(EDITORS.length + TERMINALS.length)} editors and terminals, an accessibility profile, terminal scenes and games.</p>
       <p class="tagline" data-read><span class="w">Read.</span> <span class="w">Listen.</span> <span class="w">Learn.</span> <span class="w">Code.</span> <span class="w">Your</span> <span class="w">way.</span></p>
       <p class="said">Zacess is said like "success": za-SESS.</p>
       <div class="actions">
-        <a class="button primary" href={SITE.app}>Try the reader</a>
+        <a class="button primary" href={SITE.app}>Open the app</a>
         <a class="button" href="/themes/">Explore the themes</a>
       </div>
-      <p class="actions-note">The app is an early version. It opens PDFs, Word files, images, web pages and text, with more arriving in each release.</p>
+      <p class="actions-note">Nothing to install and no account. It opens PDFs, Word and PowerPoint files, spreadsheets, ebooks, images, web pages and text. It also records sound and reads what your camera sees.</p>
       </div>
       <div class="hero-art">
-        <img class="hero-shot" src={FAMILY[1].src} width={FAMILY[1].width} height={FAMILY[1].height} alt={FAMILY[1].alt}>
-        <img class="hero-shot" src={FAMILY[2].src} width={FAMILY[2].width} height={FAMILY[2].height} alt={FAMILY[2].alt}>
+        <img class="hero-shot hero-code" src={FAMILY[1].src} width={FAMILY[1].width} height={FAMILY[1].height} alt={FAMILY[1].alt}>
+        <div class="hero-shot hero-scene" role="img" aria-label={`Terminal scenes drawn as pixel art: ${heroShows.slice(0, -1).join(", ")} and ${heroShows.at(-1)}`} data-scenes={HERO_SCENES.slice(1).map((s) => s.id).join(" ")}>
+          <img class="on" src={`/scenes/images/${HERO_SCENES[0].id}.svg`} width="700" height="466" alt="">
+        </div>
+        <button type="button" class="hero-pause" aria-label="Pause the scenes" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path class="is-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="is-play" d="M8 5v14l11-7z"/></svg>
+        </button>
+        <img class="hero-shot hero-app" src="/assets/screens/reader.png" width="1280" height="800" alt="The Zacess app with the notes of a team meeting laid out as headings, a list and a table under its read aloud buttons">
       </div>
     </div>
   </section>
@@ -121,9 +143,9 @@ const RELEASES = [
   </section>
   <section class="band" aria-labelledby="what-title">
     <div class="wrap">
-      <p class="eyebrow">The reader</p>
+      <p class="eyebrow">The app</p>
       <h2 id="what-title">One app for <mark>every page</mark></h2>
-      <p class="intro">One app in place of the separate reader, magnifier, recorder and study tools many students juggle today. The engine behind it is built and tested. An early browser version is open to try.</p>
+      <p class="intro">One app in place of a separate reader, magnifier, recorder and notes tool. Use it for work, study, letters at home or anything else you need to read. It runs in your browser and your files stay on your device.</p>
       <div class="split">
       <ul class="plain-list one">
         <li>
@@ -132,31 +154,31 @@ const RELEASES = [
         </li>
         <li>
           <h3>Text from any page</h3>
-          <p>Text is taken from the file where it exists and recognised from the image where it does not. Doubtful words, numbers and symbols are marked so you can check them.</p>
+          <p>Text is taken from the file where it exists and recognised from the picture where it does not. Doubtful words, numbers and symbols are marked so you can check them.</p>
         </li>
         <li>
-          <h3>Lectures in one place</h3>
-          <p>Slides and whiteboards captured without repeats, the recording and its transcript on one timeline you can search.</p>
+          <h3>Meetings, talks and lessons</h3>
+          <p>Record the sound and point your camera at the screen. Each new slide is kept once, with its text in your profile.</p>
         </li>
         <li>
-          <h3>Study that fits</h3>
-          <p>Flashcards that space themselves out, reading goals with no streak pressure and export to Anki and Notion.</p>
+          <h3>Cards for what you want to remember</h3>
+          <p>Flashcards that space themselves out, goals with no streak pressure and export to Anki and Notion.</p>
         </li>
         <li>
           <h3>Two languages side by side</h3>
-          <p>The original beside its translation, keeping your place when you switch, with right-to-left scripts laid out the right way.</p>
+          <p>The original beside a translation you already have, keeping your place when you switch, with right-to-left scripts laid out the right way.</p>
         </li>
         <li>
           <h3>Take it anywhere</h3>
-          <p>Export to accessible HTML, EPUB 3 and braille-ready files. Your notes stay yours, in open formats.</p>
+          <p>Download accessible HTML or an EPUB 3 book and keep reading with no connection. Your documents stay yours, in open formats.</p>
         </li>
       </ul>
       <figure class="shot">
-        <img src="/assets/screens/reader-cream.png" width="1280" height="800" loading="lazy" alt="The Zacess reader in a browser. On the left a panel to open a file or paste text. On the right lecture notes on Ohm's law shown in the dyslexia friendly profile: large widely spaced black text on cream, under Play and Stop buttons and a speed slider.">
-        <figcaption>The browser version with the dyslexia friendly profile on cream.</figcaption>
+        <img src="/assets/screens/reader-cream.png" width="1280" height="800" loading="lazy" alt="The Zacess reader in a browser. A light menu down the left lists Home, Library, Recordings, Capture, Cards, Reader and Settings. On the right a letter about a garden is shown in the dyslexia friendly profile: large widely spaced black text on cream, under Play, Stop, Previous sentence and Next sentence buttons and a speed slider.">
+        <figcaption>The app with the dyslexia friendly profile on cream.</figcaption>
       </figure>
       </div>
-      <p class="more"><a href="/features/">See every feature and whether it is built yet</a></p>
+      <p class="more"><a href="/features/">See every feature and what is in the app today</a></p>
     </div>
   </section>
 
@@ -166,13 +188,13 @@ const RELEASES = [
       <h2 id="how-title">How it <mark>works</mark></h2>
       <div class="split">
       <ol class="steps single">
-        <li><h3>Bring any page</h3><p>A PDF, a photo of a handout, a projected slide, a whiteboard or a web page.</p></li>
+        <li><h3>Bring any page</h3><p>A PDF, a slide deck, a photo of a letter, a whiteboard or a web page.</p></li>
         <li><h3>Zacess rebuilds it</h3><p>It finds the text, the headings and the reading order and keeps equations and tables intact.</p></li>
-        <li><h3>Read it your way</h3><p>See it in your profile, listen to it, study from it or export it. The original is never changed.</p></li>
+        <li><h3>Read it your way</h3><p>See it in your profile, listen to it, make cards from it or export it. Your own file is never changed.</p></li>
       </ol>
       <figure class="shot">
-        <img src="/assets/screens/reader.png" width="1280" height="800" loading="lazy" alt="The Zacess reader in a browser. On the left a panel to open a file or paste text. On the right lecture notes on Ohm's law rebuilt as headings, paragraphs and a list, under Play and Stop buttons and a speed slider.">
-        <figcaption>Pasted lecture notes, rebuilt and ready to read or hear.</figcaption>
+        <img src="/assets/screens/reader.png" width="1280" height="800" loading="lazy" alt="The Zacess reader in a browser. The notes of a team meeting are rebuilt as headings, a list and a table, under Play, Stop, Previous sentence and Next sentence buttons and a speed slider.">
+        <figcaption>The notes of a meeting, rebuilt and ready to read or hear.</figcaption>
       </figure>
       </div>
       <p class="more"><a href="/how-it-works/">Follow a page through Zacess step by step</a></p>
@@ -209,7 +231,7 @@ const RELEASES = [
         </li>
         <li>
           <h3>Free and open source</h3>
-          <p>Everything that runs on your device is free, for good. The code is open under the AGPL-3.0 licence, so nobody can take it and close it.</p>
+          <p>Everything that runs on your device is free, for good. The code is open under the AGPL-3.0 licence. Nobody can take it and close it.</p>
           <p class="more"><a href="/open-source/">How Zacess stays free</a></p>
         </li>
         <li>
@@ -219,12 +241,13 @@ const RELEASES = [
         </li>
         <li>
           <h3>Built in the open</h3>
-          <p>The core is built and tested and an early browser version is open to try. The apps for Windows, macOS, Linux, iOS and Android follow on the same core.</p>
+          <p>The app runs in your browser today and grows with each release. Apps for Windows, macOS, Linux, iOS and Android follow on the same core.</p>
           <p class="more"><a href="/roadmap/">The roadmap from v0 to v4</a></p>
         </li>
       </ul>
     </div>
   </section>
+  <script is:inline src="/hero-scenes.js" defer></script>
   <script is:inline src="/scenes-player.js" defer></script>
   <script is:inline src="/studio.js" defer></script>
   <script is:inline src="/studio-sound.js" defer></script>

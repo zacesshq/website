@@ -54,13 +54,12 @@ colours by hand or change the floors in `[needs.contrast]`.
 
 ## Paired colours cannot be separated on a mid grey
 
-On a mid grey the band of lightness left above the text floor is too narrow for four
-regular-style syntax roles to sit 0.05 apart in tone, so `derive` names the paired roles and the
-background instead of choosing colours. In the project's sweep of greys and tinted greys this
-happened from about `#373737` to `#5f5f5f` and from `#919191` to `#a5a5a5` at a 4.5:1 text floor.
-At 7:1 it happened from about `#2d2d2d` to `#5f5f5f` and from `#919191` to `#afafaf`. Set those
-colours by hand, move the background towards black or white or lower `tone_difference` in your
-copy.
+On a mid grey the band of lightness left above the text floor is too narrow for four regular-style syntax roles to sit
+0.05 apart in tone. There `derive` names the paired roles and the background instead of choosing colours.
+
+In the project's sweep of greys and tinted greys this happened from about `#373737` to `#5f5f5f` and from `#919191` to
+`#a5a5a5` at a 4.5:1 text floor. At 7:1 it happened from about `#2d2d2d` to `#5f5f5f` and from `#919191` to `#afafaf`.
+Set those colours by hand, move the background towards black or white or lower `tone_difference` in your copy.
 
 ## --no-derive fails a profile that looks fine
 

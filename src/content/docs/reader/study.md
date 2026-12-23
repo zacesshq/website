@@ -1,16 +1,17 @@
 ---
 title: "Study sessions, revision paths and spaced repetition"
-description: "The core logic and data model for studying with Zacess: flashcards scheduled with FSRS, reading goals with progress, revision paths through a document"
+description: "The core logic and data model for studying with Zacess: flashcards scheduled with FSRS, reading goals with progress, revision paths through a document…"
 section: "use"
 group: "reader"
 order: 19
 product: "Zacess"
 source: "reader"
 repo: "zacesshq/zacess"
-ref: "2bc7be2c19f00523ab7ceea6e58f0fabc5120f03"
-refLabel: "main at 2bc7be2"
+ref: "v0.10.0"
+refLabel: "v0.10.0"
+release: "0.10.0"
 path: "docs/study.md"
-sourceUrl: "https://github.com/zacesshq/zacess/blob/2bc7be2c19f00523ab7ceea6e58f0fabc5120f03/docs/study.md"
+sourceUrl: "https://github.com/zacesshq/zacess/blob/v0.10.0/docs/study.md"
 ---
 
 The core logic and data model for studying with Zacess: flashcards scheduled with FSRS, reading
@@ -46,20 +47,22 @@ A card has a front, a back, optional tags and the place it came from: the docume
 block, so a card can always open its source. `Deck::add_card_from` takes a document and one of its
 blocks and fills the place from them. A deck holds cards and a scheduler.
 
-The scheduler is FSRS-5 (the Free Spaced Repetition Scheduler) with its published formulas and
-default weights. Each card carries a memory state: a stability, the days until the chance of recall
-falls to 90%, plus a difficulty from 1 to 10. A review with a rating of Again, Hard, Good or Easy
-updates both and gives the next interval for the retention the person wants, 90% by default. The
-first ratings give intervals of 1, 1, 3 and 16 days; good reviews lengthen them and forgetting
-shortens them. A card can be suspended. Its chance of recall right now is always available.
+The scheduler is FSRS-5 (the Free Spaced Repetition Scheduler) with its published formulas and default weights. Each
+card carries a memory state: a stability, the days until the chance of recall falls to 90%, plus a difficulty from 1
+to 10. A review with a rating of Again, Hard, Good or Easy updates both and gives the next interval for the retention
+the person wants, 90% by default.
+
+The first ratings give intervals of 1, 1, 3 and 16 days; good reviews lengthen them and forgetting shortens them. A
+card can be suspended. Its chance of recall right now is always available.
 
 ## Reading goals and sessions
 
-A session is one sitting with a document: when it started and ended, the blocks and pages read and
-the cards reviewed. Reviewing a card with `Deck::review_in` records the review and counts it in the
-session, so a cards goal moves as cards are reviewed. A goal is a target in minutes, blocks, pages
-or cards, measured either today or over the last seven days. Progress is what was done, the
-fraction of the target and whether it was reached. The weekly window rolls, so a quiet day never
+A session is one sitting with a document: when it started and ended, the blocks and pages read and the cards reviewed.
+Reviewing a card with `Deck::review_in` records the review and counts it in the session. A cards goal moves as cards
+are reviewed.
+
+A goal is a target in minutes, blocks, pages or cards, measured either today or over the last seven days. Progress is
+what was done, the fraction of the target and whether it was reached. The weekly window rolls. A quiet day never
 resets anything.
 
 ## The local day
@@ -79,19 +82,40 @@ position is kept with everything else.
 
 ## Reminders without streak pressure
 
-A reminder says what is ready: how many cards are due and what would complete a goal, with "Any
-amount counts." It is given at most once a local day and never when there is nothing to say. The
-words streak, missed, broke, lost, behind, failed, must and late are never used. A test checks
-that.
+The core gives us the count of due cards and the next unfinished goal at most
+once per local day. The interface catalogue supplies the words. We show the
+current counts whenever Cards opens. The browser sends no notifications.
+
+## Cards in the browser
+
+Save a document to the library, then choose **Cards** beside it in the reader. The **Cards** page
+shows what is due today and opens the cards of any saved document. Select text in the reader and it becomes
+the answer. You can also choose a passage and press **Use this passage as the answer**. Shorten the answer
+to the part you want to remember, enter a question and save the card. Words you have typed are never
+replaced by a selection.
+
+Show the answer, then choose Again, Hard, Good or Easy. When nothing is due we give the date of the next
+card. Each card can be shown in the document, changed or deleted. Changing a card keeps its reviews.
+Deleting one asks first.
+
+Set a card goal for today or the last seven days. The revision path shows which
+sections to read, which cards to review and which headings to revisit. Mark a step
+when you are ready. We save each change to the document's library entry. A library
+backup includes the deck and plan. Deleting a saved document deletes both.
+
+Export cards for Anki as tab-separated text or for Notion as CSV. Export a
+revision path as Markdown. The files stay local until you choose to share them.
+Notion can sync imported material to its service.
 
 ## Storage
 
-Decks and study plans are library items of the kinds `deck` and `study_plan`, stored as JSON. Every
-save that changes one adds a version, an earlier version can be restored and a deleted one waits in
-the bin, exactly as for documents and notes. A deck's title in the library is its name. A plan's
-title is its name when it has one and "Study plan" when it has none. Adding the two kinds raised
-the library schema to version 3; [the library](/docs/reader/library/) describes how an earlier library is
-carried over.
+Decks and study plans are library items of the kinds `deck` and `study_plan`, stored as JSON. Every save that changes
+one adds a version, an earlier version can be restored and a deleted one waits in the bin, exactly as for documents
+and notes.
+
+A deck's title in the library is its name. A plan's title is its name when it has one and "Study plan" when it has
+none. Adding the two kinds raised the library schema to version 3; [the library](/docs/reader/library/) describes how an earlier
+library is carried over.
 
 Plans and paths saved before a field existed still read: a plan's name, paths and offset and a
 path's title all have defaults.
@@ -117,12 +141,14 @@ columns, separated by tabs:
 #columns:GUID Front Back Tags
 ```
 
-The `#deck` line is written only when a deck name is given; the library export always gives one.
-Each card is one line with four fields: a GUID, the front, the back and the tags. The GUID is
-`zacess-<hash of the deck name>-<card id>`, the same on every export, so Anki updates a note it
-already has. The card's source goes under the answer as `<br><small>Source: ...</small>`. As HTML,
-`&`, `<`, `>` and `"` are escaped, line breaks become `<br>` and tabs become spaces, so every line
-holds exactly four fields. Tags are separated by spaces, so a space inside a tag becomes `_`.
+The `#deck` line is written only when a deck name is given; the library export always gives one. Each card is one line
+with four fields: a GUID, the front, the back and the tags.
+
+The GUID is `zacess-<hash of the deck name>-<card id>`, the same on every export. Anki then updates a note it already
+has. The card's source goes under the answer as `<br><small>Source: ...</small>`.
+
+As HTML, `&`, `<`, `>` and `"` are escaped, line breaks become `<br>` and tabs become spaces. Every line then holds
+exactly four fields. Tags are separated by spaces. A space inside a tag becomes `_`.
 
 `to_anki_text` writes HTML. `to_anki_text_with` takes `AnkiOptions` to name the deck or to write
 plain text instead. In plain text each field is quoted where it holds a tab, a line break or a

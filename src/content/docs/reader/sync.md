@@ -7,10 +7,11 @@ order: 23
 product: "Zacess"
 source: "reader"
 repo: "zacesshq/zacess"
-ref: "2bc7be2c19f00523ab7ceea6e58f0fabc5120f03"
-refLabel: "main at 2bc7be2"
+ref: "v0.10.0"
+refLabel: "v0.10.0"
+release: "0.10.0"
 path: "docs/sync.md"
-sourceUrl: "https://github.com/zacesshq/zacess/blob/2bc7be2c19f00523ab7ceea6e58f0fabc5120f03/docs/sync.md"
+sourceUrl: "https://github.com/zacesshq/zacess/blob/v0.10.0/docs/sync.md"
 ---
 
 The local-first sync engine, built to agreed conflict rules before any server exists (sync arrives in v3 on

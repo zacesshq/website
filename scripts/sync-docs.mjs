@@ -16,7 +16,7 @@
 // for a page the product repository has no file for yet. It names the release it was checked
 // against and the sync says so when a newer release is out, so the page is checked again.
 //
-// SCENES_TAG, GAMES_TAG, THEMES_TAG and PROFILE_TAG pin a tag, ZACESS_REF and COMMUNITY_REF a commit, and
+// ZACESS_TAG, SCENES_TAG, GAMES_TAG, THEMES_TAG and PROFILE_TAG pin a tag, COMMUNITY_REF pins a commit and
 // GITHUB_TOKEN, when set, lifts the API rate limit.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, statSync, existsSync, mkdtempSync } from "node:fs";
 import { join, dirname, posix } from "node:path";
@@ -158,7 +158,7 @@ function describe(lines, title) {
   if (text.length > 160) {
     const cut = text.slice(0, 160);
     const sentence = cut.lastIndexOf(". ");
-    text = sentence > 60 ? cut.slice(0, sentence + 1) : cut.slice(0, cut.lastIndexOf(" "));
+    text = sentence > 60 ? cut.slice(0, sentence + 1) : `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
   }
   return text.replace(/[,;:]$/, "");
 }

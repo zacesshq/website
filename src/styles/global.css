@@ -128,14 +128,29 @@ a:hover { text-decoration-thickness: 0.16em; }
   background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2.45rem, var(--rule) 2.45rem, var(--rule) 2.5rem);
 }
 .hero { padding: 4.5rem 0 4rem; }
-/* the hero puts two real screens beside the words on a wide screen, so the right half is not left empty */
+/* three real screens: a code theme and a scene behind the app. They sit beside the words on a wide
+   screen and under them on a phone or a tablet */
 .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
-.hero-art { display: none; }
+.hero-art { position: relative; width: 100%; max-width: 38rem; aspect-ratio: 1.13; }
+.hero-shot { position: absolute; height: auto; border: 1px solid var(--line); border-radius: clamp(6px, 1.2vw, 12px); background: #000000; box-shadow: 0 14px 34px rgb(0 0 0 / 0.2); }
+.hero-code { left: 0; top: 7%; width: 60%; }
+.hero-scene { right: 0; top: 0; width: 54%; aspect-ratio: 700 / 466; overflow: hidden; }
+/* the scenes take turns in one frame: the next fades in over the one before it */
+.hero-scene img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.hero-scene .was { opacity: 1; }
+.hero-scene .on { opacity: 1; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) { .hero-scene .on { transition: opacity 0.6s ease-in-out; } }
+/* a 44 pixel button with a smaller disc drawn in it, to hide little of the picture */
+.hero-pause { position: absolute; right: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; color: #ffffff; background: none; border: 0; cursor: pointer; }
+.hero-pause[hidden] { display: none; }
+.hero-pause svg { box-sizing: border-box; width: 1.75rem; height: 1.75rem; padding: 0.35rem; border: 1px solid #ffffff; border-radius: 50%; background: #000000; }
+.hero-pause:hover svg { color: #000000; background: #ffffff; }
+.hero-pause:focus-visible { outline: none; }
+.hero-pause:focus-visible svg { outline: 3px solid var(--mark); outline-offset: 2px; box-shadow: 0 0 0 2px #000000; }
+.hero-pause:not(.paused) .is-play, .hero-pause.paused .is-pause { display: none; }
+.hero-app { left: 8%; bottom: 0; width: 88%; }
 @media (min-width: 64rem) {
   .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4rem; }
-  .hero-art { display: grid; }
-  .hero-shot { grid-area: 1 / 1; width: 82%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #000000; box-shadow: 0 18px 40px rgb(0 0 0 / 0.18); }
-  .hero-shot + .hero-shot { justify-self: end; margin-top: 38%; }
 }
 .page-head { padding: 3.5rem 0 3rem; border-bottom: 1px solid var(--line); }
 .status { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; font-weight: 700; color: var(--muted); }
@@ -239,16 +254,16 @@ h4 { font-size: 1.05rem; line-height: 1.3; margin: 1rem 0 0.3rem; }
 @media (min-width: 56rem) { .family { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 72rem) { .family { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-/* built or coming: said in words, with a filled or hollow square beside it so the shape repeats the meaning */
+/* in the app, built or planned: said in words, with a filled, half filled or hollow square beside it so the shape repeats the meaning */
 .state { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem !important; font-size: 0.95rem; font-weight: 700; color: var(--muted); }
 .state::before { content: ""; flex: none; width: 0.75rem; height: 0.75rem; border: 2px solid var(--text); border-radius: 2px; }
-.state.built::before { background: var(--text); }
-.state.browser::before { background: linear-gradient(to right, var(--text) 50%, transparent 50%); }
+.state.app::before { background: var(--text); }
+.state.core::before { background: linear-gradient(to right, var(--text) 50%, transparent 50%); }
 /* in forced colours the squares keep their meaning by drawing in the system text colour */
 @media (forced-colors: active) {
   .state::before { forced-color-adjust: none; border-color: CanvasText; }
-  .state.built::before { background: CanvasText; }
-  .state.browser::before { background: linear-gradient(to right, CanvasText 50%, transparent 50%); }
+  .state.app::before { background: CanvasText; }
+  .state.core::before { background: linear-gradient(to right, CanvasText 50%, transparent 50%); }
 }
 .legend { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
 .legend li { margin: 0; }

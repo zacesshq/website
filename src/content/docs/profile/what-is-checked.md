@@ -7,12 +7,12 @@ order: 26
 product: "Zacess Profile"
 source: "profile"
 repo: "zacesshq/profile"
-ref: "v1.0.1"
-refLabel: "v1.0.1"
-release: "1.0.1"
+ref: "v1.1.0"
+refLabel: "v1.1.0"
+release: "1.1.0"
 path: "README.md"
 heading: "What is checked"
-sourceUrl: "https://github.com/zacesshq/profile/blob/v1.0.1/README.md"
+sourceUrl: "https://github.com/zacesshq/profile/blob/v1.1.0/README.md"
 ---
 
 Every pair is measured with the WCAG 2.2 contrast formula and held to a floor from

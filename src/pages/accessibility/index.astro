@@ -29,7 +29,7 @@ import { SITE } from "../../site";
         <li>Exported HTML is checked against WCAG 2.2 AA by automated tests on every change. EPUB exports are checked with EPUBCheck.</li>
         <li>Text that may have been misread is marked with a dotted underline as well as a highlight and is announced to screen readers as unclear.</li>
         <li>Reading profiles never change silently. Any suggested change is shown for you to accept or refuse.</li>
-        <li>Zacess will be able to show what is inaccessible about a document, such as missing headings, missing image descriptions or a confusing reading order. It will also preview a document as a screen reader would.</li>
+        <li>Zacess shows what is inaccessible about a PDF, such as missing tags, headings or a title, with how to fix it. Checks on other kinds of document and a way to hear one as a screen reader would are planned.</li>
       </ul>
 
       <h2>This website</h2>
@@ -51,19 +51,20 @@ import { SITE } from "../../site";
       <p>Automated checks are not enough. Before each phase ships, it will be tested by people with different access needs, including people with low vision, blind people using a screen reader and people with dyslexia, ADHD or hearing loss. Their feedback decides what changes before release. If you would like to take part, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
 
       <h2>Known limitations</h2>
-      <p>Zacess is pre-release, so the browser version and the apps have not been tested with users yet. Some limits in the core are already known:</p>
+      <p>Zacess is an early version. The browser version has not been tested with users yet. Some limits are already known:</p>
       <ul>
         <li>A table whose cells wrap onto several lines or whose columns do not line up is read as paragraphs.</li>
         <li>Joined handwriting and dark blackboards cannot be read yet. A page that could not be read is marked rather than passed off as notes.</li>
         <li>Braille-ready files have not yet been read on a physical braille display or embossed.</li>
-        <li>Slide capture has been tested with a simulated camera, not yet with a real phone and projector.</li>
+        <li>Slide capture has been tested with simulated cameras, not yet with a real phone and projector.</li>
+        <li>A browser on a phone stops recording when the screen locks. The app asks the phone to keep the screen on and says so when it cannot.</li>
       </ul>
       <p>We will list every known issue here, with what we are doing about it, before each release. A full conformance report, listing the assistive technologies supported, test results and the issues being worked on, will be published with the first release.</p>
 
       <h2>Tell us about a problem</h2>
       <p>If anything here is hard to use, please tell us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or in <a href={SITE.discussions}>Zacess Discussions on GitHub</a>. Say what you were trying to do and what happened. You never need to share a diagnosis or any personal detail.</p>
 
-      <p>Last reviewed on 13 October 2026.</p>
+      <p>Last reviewed on 23 December 2026.</p>
     </div>
   </div>
 </BaseLayout>

@@ -7,17 +7,18 @@ order: 6
 product: "Zacess"
 source: "reader"
 repo: "zacesshq/zacess"
-ref: "2bc7be2c19f00523ab7ceea6e58f0fabc5120f03"
-refLabel: "main at 2bc7be2"
+ref: "v0.10.0"
+refLabel: "v0.10.0"
+release: "0.10.0"
 path: "docs/document-model.md"
-sourceUrl: "https://github.com/zacesshq/zacess/blob/2bc7be2c19f00523ab7ceea6e58f0fabc5120f03/docs/document-model.md"
+sourceUrl: "https://github.com/zacesshq/zacess/blob/v0.10.0/docs/document-model.md"
 ---
 
 Every importer produces a Zacess document and every view and export reads one. It lives in
 `crates/zacess-core/src/model.rs`. This page documents its JSON form, which is how documents are saved,
 exported and passed between parts of Zacess.
 
-A complete example is in [`examples/document.json`](https://github.com/zacesshq/zacess/blob/2bc7be2c19f00523ab7ceea6e58f0fabc5120f03/docs/examples/document.json). A unit test parses that
+A complete example is in [`examples/document.json`](https://github.com/zacesshq/zacess/blob/v0.10.0/docs/examples/document.json). A unit test parses that
 file, so the example always matches the code.
 
 ## Versioning
@@ -130,6 +131,7 @@ A run is a piece of inline text.
 | `original_text` | string | The recognised text before a correction, so the original stays one step away |
 | `script` | string | `superscript` or `subscript` for raised or lowered text, such as an exponent or the `out` in `V_out`. Missing for ordinary text |
 | `link` | string | The address the text links to, as written on the page. It is never fetched. Missing for text that is not a link |
+| `latex` | string | The equation the run stands for, as simple LaTeX. `text` holds the same equation on one line, which is what older builds show. A correction to the text removes it. Missing for ordinary text |
 
 Runs carry their own spacing. When two runs would join two words together, views add a single space
 between them. No space is added before a run that starts with closing punctuation (`.`, `,`, `;`,

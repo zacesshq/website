@@ -3,8 +3,8 @@
 // the markdown, src/data/docs-nav.ts reads it to shape the sidebar, so the two can never disagree.
 //
 // A product with a release tag is pulled at its newest vX.Y.Z tag (or the tag its environment
-// variable pins, as the other sync scripts do). The reader and the community files have no tags,
-// so they are pinned to a recorded commit on main and move only when that commit is updated here.
+// variable pins, as the other sync scripts do). The community files have no tags. They are pinned
+// to a recorded commit on main and move only when that commit is updated here.
 // A page marked local is written in this repository under docs-src/, for a page its product
 // repository has no file for. It names the release it was checked against.
 
@@ -18,7 +18,7 @@
 
 /** @type {Record<string, Source>} */
 export const SOURCES = {
-  reader: { repo: "zacesshq/zacess", name: "Zacess", env: "ZACESS_REF", ref: "2bc7be2c19f00523ab7ceea6e58f0fabc5120f03" },
+  reader: { repo: "zacesshq/zacess", name: "Zacess", env: "ZACESS_TAG" },
   profile: { repo: "zacesshq/profile", name: "Zacess Profile", env: "PROFILE_TAG" },
   scenes: { repo: "zacesshq/scenes", name: "Zacess Scenes", env: "SCENES_TAG" },
   games: { repo: "zacesshq/games", name: "Zacess Games", env: "GAMES_TAG" },
@@ -31,8 +31,8 @@ export const SECTIONS = [
   { id: "install", title: "Install", summary: "Get the reader, the accessibility profile, the terminal scenes, the terminal games and the code themes." },
   { id: "use", title: "Use", summary: "How each part of Zacess works, page by page." },
   { id: "extend", title: "Extend", summary: "Scenes and levels of your own, written in Lua." },
-  { id: "contribute", title: "Contribute", summary: "How to take part, the rules we work by and how we handle your data." },
   { id: "reference", title: "Reference", summary: "Every command, key, flag and file on one sheet each." },
+  { id: "contribute", title: "Contribute", summary: "How to take part, the rules we work by and how we handle your data." },
 ];
 
 /** the product groups inside the Use section, in order */
@@ -43,6 +43,17 @@ export const GROUPS = [
   { id: "games", title: "Games", summary: "The terminal games and how each one is played." },
   { id: "themes", title: "Themes", summary: "The high contrast code themes and the palette behind them." },
 ];
+
+/** shorter names for the menu, where a page's own title would run onto a second line */
+/** @type {Record<string, string>} */
+export const MENU_NAMES = {
+  "reader/speech": "Speech and live captions",
+  "reader/capture": "Whiteboards and handwriting",
+  "reader/study": "Study and revision",
+  "reader/ask": "Ask your documents",
+  "reader/assist": "Helpers",
+  "profile/accessibility": "Accessibility",
+};
 
 /**
  * @typedef {object} Page

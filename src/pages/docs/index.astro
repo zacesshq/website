@@ -1,16 +1,20 @@
 ---
 import { getCollection } from "astro:content";
 import DocsLayout from "../../layouts/DocsLayout.astro";
-import { docsNav, DOCS_HOME, SOURCES, hrefFor } from "../../data/docs-nav";
+import { docsGroups, DOCS_HOME, GROUPS, SOURCES, hrefFor } from "../../data/docs-nav";
 
 const entries = await getCollection("docs");
-const titles = new Map<string, string>(entries.map((e) => [e.id, e.data.title]));
-const nav = docsNav(titles);
+const groups = docsGroups(new Map(entries.map((e) => [e.id, e.data.title])));
+const group = (id: string) => groups.find((g) => g.id === id);
+const products = groups.filter((g) => GROUPS.some((p) => p.id === g.id));
 
-// which release each product's pages describe, from the pages themselves
-const releases = Object.entries(SOURCES).map(([id, source]) => {
-  const first = entries.find((e) => e.data.source === id);
-  return { id, name: id === "community" ? "Community files" : id === "reader" ? "Zacess reader" : source.name, repo: source.repo, label: first ? (first.data.release ? `v${first.data.release}` : first.data.refLabel) : "not synced" };
+// which release each product's pages describe, from the pages themselves. A page written on this
+// site names the release it was checked against, which can be older than the newest one
+const newest = (id: string) => entries.flatMap((e) => (e.data.source === id && e.data.release ? [e.data.release] : []))
+  .sort((a, b) => b.localeCompare(a, "en", { numeric: true }))[0];
+const releases = Object.entries(SOURCES).flatMap(([id, source]) => {
+  const release = newest(id);
+  return release ? [{ name: source.name, repo: source.repo, release }] : [];
 });
 ---
 <DocsLayout
@@ -18,33 +22,37 @@ const releases = Object.entries(SOURCES).map(([id, source]) => {
   description="How to install and use every part of Zacess: the reader, the accessibility profile, the terminal scenes, the terminal games and the code themes, with the contribution guides and a reference sheet for each tool."
   href={DOCS_HOME}
 >
-  <p>Everything on these pages is drawn from the documentation in each Zacess repository, at the release people can install. Search it from the menu or start with a section.</p>
-  {nav.map((section) => (
-    <section class="docs-home-section" aria-labelledby={`home-${section.id}`}>
-      <h2 id={`home-${section.id}`}>{section.title}</h2>
-      <p>{section.summary}</p>
-      <ul class="docs-list">
-        {section.links.map((link) => (
-          <li>
-            <a href={link.href}>{link.label}</a>
-            {link.children && link.children.length > 0 && (
-              <p>{link.children.map((c) => c.label).join(", ")}</p>
-            )}
-          </li>
-        ))}
+  <p>How to install and use every part of Zacess. Search from the menu or start with one of these.</p>
+  <section class="docs-home" aria-labelledby="home-install">
+    <h2 id="home-install">Install</h2>
+    <ul class="docs-list names">
+      {group("install")?.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </section>
+  <section class="docs-home" aria-labelledby="home-use">
+    <h2 id="home-use">Use</h2>
+    <ul class="docs-list">
+      {products.map((product) => (
+        <li>
+          <a href={product.href}>{product.title}</a>
+          <p>{product.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  {["extend", "reference", "contribute"].map(group).map((g) => g && (
+    <section class="docs-home" aria-labelledby={`home-${g.id}`}>
+      <h2 id={`home-${g.id}`}>{g.title}</h2>
+      <p>{g.summary}</p>
+      <ul class="docs-list names">
+        {g.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
       </ul>
     </section>
   ))}
-  <h2 id="home-releases">Which release these pages describe</h2>
-  <div class="table-scroll" tabindex="0" role="region" aria-labelledby="home-releases">
-    <table>
-      <thead><tr><th scope="col">Part</th><th scope="col">Read from</th><th scope="col">At</th></tr></thead>
-      <tbody>
-        {releases.map((r) => (
-          <tr><td>{r.name}</td><td><a href={`https://github.com/${r.repo}`}>{r.repo}</a></td><td>{r.label}</td></tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-  <p>Found a mistake? Every page links to its source file on GitHub, so a fix there reaches the site with the next release. The <a href={hrefFor("contribute/contributing")}>contributing guide</a> has the steps.</p>
+  <section class="docs-home" aria-labelledby="home-releases">
+    <h2 id="home-releases">Which release these pages describe</h2>
+    <p>
+      {releases.map((r, i) => <Fragment>{i > 0 && (i === releases.length - 1 ? " and " : ", ")}<a href={`https://github.com/${r.repo}`}>{r.name}</a> v{r.release}</Fragment>)}. Each page is read from its own repository on GitHub and links to its source. A fix there reaches the site with the next release. The <a href={hrefFor("contribute/contributing")}>contributing guide</a> has the steps.
+    </p>
+  </section>
 </DocsLayout>

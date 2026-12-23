@@ -1,6 +1,6 @@
 ---
 title: "Colour vision checks"
-description: "Contrast alone does not keep two colours apart. A red and a green with the same contrast on the background can look the same to a person with a colour vision"
+description: "Contrast alone does not keep two colours apart. A red and a green with the same contrast on the background can look the same to a person with a colour vision…"
 section: "use"
 group: "profile"
 order: 27
@@ -61,21 +61,23 @@ apart. Each file names the themes' colour beside the new one.
 
 ## The second panel colour
 
-`surface_alt` is the second panel colour some apps draw behind their activity and status bars,
-inactive tabs and list rows. When a profile sets it, `check` measures on it every pair it measures
-on `surface`: the default text, muted text, links, errors, warnings, information, the accent and
-every syntax colour at the text floor, with borders and the focus ring at the non-text floor.
-`derive` solves the colours it chooses against it as well but never fills it in. A profile that
-leaves it out renders it as `surface` and gains no pairs, so profiles written before it stay valid.
+`surface_alt` is the second panel colour some apps draw behind their activity and status bars, inactive tabs and list
+rows. When a profile sets it, `check` measures on it every pair it measures on `surface`: the default text, muted
+text, links, errors, warnings, information, the accent and every syntax colour at the text floor, with borders and the
+focus ring at the non-text floor.
+
+`derive` solves the colours it chooses against it as well but never fills it in. A profile that leaves it out renders
+it as `surface` and gains no pairs. Profiles written before it stay valid.
 
 ## How derive keeps pairs apart
 
-Every role `derive` solves starts at the same floor and so at the same tone, which paired colours
-must not share. `derive` then places the derived syntax colours, error and warning one at a time,
-each at the nearest lightness on its own hue where it meets its floors and stays apart from every
-role placed before it. Colours the profile sets are placed first and never move. When the band of
-lightness above the floors is too narrow for every pair, derivation fails and names the pair. The
-[troubleshooting](/docs/profile/troubleshooting/) page has the backgrounds where this happens.
+Every role `derive` solves starts at the same floor and so at the same tone, which paired colours must not share.
+`derive` then places the derived syntax colours, error and warning one at a time, each at the nearest lightness on its
+own hue where it meets its floors and stays apart from every role placed before it.
+
+Colours the profile sets are placed first and never move. When the band of lightness above the floors is too narrow
+for every pair, derivation fails and names the pair. The [troubleshooting](/docs/profile/troubleshooting/) page has
+the backgrounds where this happens.
 
 ## What a failure looks like
 

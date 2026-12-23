@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import data from "../../data/themes.json";
+import { quiet } from "../../../scripts/lib/docs-colours.mjs";
 
 // the documentation is drawn in the two high contrast themes from the themes release, so a page
 // reads the same as the code beside it: light by default, dark when the system or the switch asks
@@ -20,6 +21,8 @@ const vars = (ui: ReturnType<typeof theme>) => [
   `--docs-focus: ${ui.borderActive}`,
   `--docs-accent: ${ui.accent}`,
   `--docs-accent-text: ${ui.accentForeground}`,
+  `--docs-rule: ${quiet(ui).rule}`,
+  `--docs-chip: ${quiet(ui).chip}`,
 ].join("; ");
 
 export const GET: APIRoute = () => {

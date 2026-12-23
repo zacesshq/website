@@ -529,9 +529,9 @@ jobs:
     id: "markdown",
     name: "Markdown",
     lang: "markdown",
-    code: `# Week 4: signals
+    code: `# Signals in brief
 
-Lecture notes, imported from the slides and checked by hand.
+Notes imported from the slides and checked by hand.
 
 ## Key ideas
 

@@ -3,6 +3,7 @@
 // entries of src/data/themes.json, the ones /docs/theme.css writes as --docs-* variables, so a
 // themes release that lowered one would fail the build here rather than ship
 import { readFileSync } from "node:fs";
+import { quiet } from "./lib/docs-colours.mjs";
 
 const data = JSON.parse(readFileSync(new URL("../src/data/themes.json", import.meta.url), "utf8"));
 const TEXT = 7;
@@ -18,9 +19,10 @@ for (const id of ["high-contrast-light", "high-contrast-dark"]) {
   const theme = data.themes.find((t) => t.id === id);
   if (!theme) { problems.push(`themes.json has no ${id} theme`); continue; }
   const ui = theme.ui;
-  const surfaces = { background: ui.background, surface: ui.surface, surfaceAlt: ui.surfaceAlt };
+  const { rule, chip } = quiet(ui);
+  const surfaces = { background: ui.background, surface: ui.surface, surfaceAlt: ui.surfaceAlt, chip };
   const text = { foreground: ui.foreground, muted: ui.muted, link: ui.link };
-  const lines = { border: ui.border, borderActive: ui.borderActive, accent: ui.accent };
+  const lines = { border: ui.border, borderActive: ui.borderActive, accent: ui.accent, rule };
   for (const [sName, s] of Object.entries(surfaces)) {
     for (const [tName, t] of Object.entries(text)) {
       checked++;

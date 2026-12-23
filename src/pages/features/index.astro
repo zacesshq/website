@@ -2,38 +2,39 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHead from "../../components/PageHead.astro";
 import State from "../../components/State.astro";
+import { SITE } from "../../site";
 
 const groups = [
   { id: "reading", label: "Reading" },
   { id: "getting-text", label: "Getting text" },
-  { id: "lectures", label: "Lectures" },
-  { id: "study", label: "Study" },
+  { id: "recording", label: "Recording and capture" },
+  { id: "study", label: "Cards and goals" },
   { id: "languages", label: "Languages" },
   { id: "output", label: "Output" },
-  { id: "capture", label: "Capture" },
+  { id: "capture", label: "Bringing pages in" },
   { id: "library", label: "Your library" },
 ];
 ---
 <BaseLayout
   title="Features"
-  description="Every Zacess feature in detail: reading profiles, text from any page, lectures, study, languages, accessible output and capture, with an honest note of what is built today and what is coming."
+  description="Every Zacess feature in detail: reading profiles, text from any page, recording and capture, cards, languages and accessible output, with an honest note of what is in the app today and what is planned."
 >
   <PageHead
     eyebrow="Features"
-    title="Everything Zacess does and what is built yet"
+    title="Everything Zacess does today and what comes next"
     lead="Zacess takes the pages you need to read and rebuilds them for the way you read. Here is every feature in detail, grouped by what it helps you do."
   >
     <div class="note">
       <h2 class="h3-size">How to read the labels</h2>
       <ul class="legend">
-        <li><State status="built" /></li>
-        <li><State status="browser" /></li>
-        <li><State status="later" /></li>
+        <li><State status="app" /></li>
+        <li><State status="core" /></li>
+        <li><State status="planned" /></li>
       </ul>
       <ul>
-        <li><strong>Built in the core today</strong> (filled square): the engine that does the work is written and tested. Zacess is pre-release, so you cannot install it yet. The browser version is the first place you will be able to use these features.</li>
-        <li><strong>Coming with the browser version</strong> (half-filled square): not built yet and planned for the browser version, the next release.</li>
-        <li><strong>Later</strong> (hollow square): planned for after the browser version, mostly in the apps or a later phase.</li>
+        <li><strong>In the app today</strong> (filled square): ready to use in <a href={SITE.app}>the browser version</a>, with nothing to install and no account.</li>
+        <li><strong>Built, not in the app yet</strong> (half-filled square): the part that does the work is written and tested. It has no screen in the app yet.</li>
+        <li><strong>Planned</strong> (hollow square): not built yet.</li>
       </ul>
     </div>
     <nav class="toc" aria-labelledby="toc-title">
@@ -49,66 +50,65 @@ const groups = [
       <h2 id="reading-title">Reading</h2>
       <p class="intro">The same page, laid out the way you read best, every time.</p>
       <figure class="shot wide">
-        <img src="/assets/screens/reader.png" width="1280" height="800" loading="lazy" alt="The Zacess reader in a browser. On the left a panel to open a file or paste text. On the right lecture notes on Ohm's law rebuilt as headings, paragraphs and a list, under Play and Stop buttons and a speed slider.">
-        <figcaption>The browser version today, with pasted lecture notes in the standard profile.</figcaption>
+        <img src="/assets/screens/reader.png" width="1280" height="800" loading="lazy" alt="The Zacess reader in a browser. A light menu down the left lists Home, Library, Recordings, Capture, Cards, Reader and Settings. On the right the notes of a team meeting are laid out as headings, a list and a table, under Play, Stop, Previous sentence and Next sentence buttons and a speed slider.">
+        <figcaption>The app today, with the notes of a meeting in the standard profile.</figcaption>
       </figure>
       <ul class="features">
         <li>
           <h3>Reading profiles</h3>
-          <State status="built" />
-          <p>A reading profile is how you want every document laid out: font, text size, line spacing, paragraph spacing, letter spacing, line length, contrast, cursor size and whether decoration is shown. Set it once and every page you open follows it.</p>
-          <p>Applying a profile never alters the document. It is a view over the original, so the page you imported stays exactly as it was.</p>
+          <State status="app" />
+          <p>A reading profile is how you want every document laid out: font, text size, line spacing, letter spacing, column width, colours and a reading ruler. Set it once and every page you open follows it.</p>
+          <p>Applying a profile never alters the document. It is a view over the original. Your own file stays exactly as it was.</p>
         </li>
         <li>
           <h3>Presets to start from</h3>
-          <State status="built" />
+          <State status="app" />
           <p>Five presets give you a sensible starting point:</p>
           <ul>
             <li>Low Vision: Atkinson Hyperlegible at 24 point, yellow on black, an extra large cursor and a reading ruler.</li>
-            <li>Dyslexia-Friendly: Lexend at 16 point with wide spacing, black on cream and a two-line reading ruler.</li>
+            <li>Dyslexia-Friendly: Lexend at 16 point where your device has it, with wide spacing, black on cream and a two-line reading ruler.</li>
             <li>Reduced Visual Clutter: decoration hidden, with dark text on a light background.</li>
             <li>Screen Reader: a clean structure with decoration hidden and no ruler.</li>
             <li>Gentle Warm: the system font at 14 point with line spacing of 1.6 and 65 characters to a line, Warm Dark and no ruler, for readers who find pure black and white glaring.</li>
           </ul>
-          <p>Every preset uses one column and no motion. Change any setting and save it under your own name.</p>
+          <p>Every preset uses one column and no motion. Change any setting and the app remembers it.</p>
         </li>
         <li>
-          <h3>Several profiles of your own</h3>
-          <State status="built" />
-          <p>Keep as many named profiles as you need, for example one for lectures, one for revision and one for long reading. Export a profile to a file to back it up or share it, then import it again on another device.</p>
-        </li>
-        <li>
-          <h3>Nothing changes behind your back</h3>
-          <State status="built" />
-          <p>Your settings never change silently. When Zacess has a suggestion it shows each setting it would change, with the old and the new value. You accept or refuse it.</p>
-        </li>
-        <li>
-          <h3>Contrast themes</h3>
-          <State status="built" />
+          <h3>Colours you can read</h3>
+          <State status="app" />
           <p>Ten themes: dark on light, light on dark, yellow on black, black on cream, high contrast dark (white on pure black), high contrast light (black on pure white), deep contrast dark (white on black with a yellow focus ring), deep contrast light (black on white with a red focus ring), warm dark (cream on warm brown) and warm light (dark brown on warm paper) for readers who find pure black and white glaring. Every one meets WCAG AAA contrast (7:1 or higher) for body text, links and the highlight on text that needs checking. A test checks each theme on every change. The same ten are also <a href="/themes/">code themes for editors and terminals</a>, where Warm Dark and Warm Light hold syntax colours to a gentler 4.5:1 floor.</p>
         </li>
         <li>
-          <h3>Reading ruler</h3>
-          <State status="browser" note="the setting is built in the core today" />
-          <p>A band that follows the line you are reading, covering one to five lines, placed where you want it on the screen. The setting is part of every profile today. The ruler itself is drawn by the reading view, which arrives with the browser version.</p>
-        </li>
-        <li>
           <h3>Read aloud</h3>
-          <State status="browser" />
-          <p>Listen to a whole document with the speech voices built into your browser and device, through the browser's own Web Speech API. Zacess does not send your text anywhere itself. Choose the voice and set the speed, plus the pitch where your browser supports it, with the words highlighted as they are read where the voice reports its place.</p>
-          <p>Some browsers also offer online voices alongside the ones on your device. Zacess will prefer voices that run on your device.</p>
-          <p>Repeating a sentence, skipping by paragraph and a pronunciation dictionary for technical terms, names and abbreviations come later, along with natural offline voices in the apps.</p>
-          <p>The part that turns equations into natural speech is already built: see <a href="#maths">maths and engineering mode</a>.</p>
+          <State status="app" />
+          <p>Listen from the start or from any passage you choose, with the voices in your browser and on your device. Play, pause, step a sentence back or forward and set the speed. The sentence being read is highlighted and stays in view. Equations are read the way a person would say them.</p>
+          <p>Voices that run on your device come first. Online voices stay off until you turn them on. The company behind an online voice receives the text it reads.</p>
+          <p>A pronunciation dictionary for names, technical terms and abbreviations is planned, along with natural offline voices in the apps.</p>
         </li>
         <li>
-          <h3>Magnifier and zoom</h3>
-          <State status="browser" />
-          <p>Make the text as large as you need through your reading profile, which reflows the page into one column so you never scroll sideways. Zacess also works with your browser's own zoom, with layouts that reflow rather than spill off the side of the screen. Magnification basics are part of the browser version too.</p>
+          <h3>Reading ruler</h3>
+          <State status="app" />
+          <p>A band that follows the pointer, the keyboard focus and the sentence being read. Choose how many lines it covers, from one to five.</p>
+        </li>
+        <li>
+          <h3>Magnification without scrolling sideways</h3>
+          <State status="app" />
+          <p>Make the text as large as you need, up to 96 point. The page reflows into one column and you never scroll sideways. Your browser's own zoom works too, with layouts that reflow at 400%.</p>
+        </li>
+        <li>
+          <h3>Several profiles of your own</h3>
+          <State status="core" />
+          <p>Keep as many named profiles as you need, for example one for work, one for long reading and one for the evening. Export a profile to a file to back it up or share it, then import it again on another device.</p>
+        </li>
+        <li>
+          <h3>Nothing changes behind your back</h3>
+          <State status="core" />
+          <p>Your settings never change silently. When Zacess has a suggestion it shows each setting it would change, with the old and the new value. You accept or refuse it. The app makes no suggestions yet.</p>
         </li>
         <li>
           <h3>Phone magnifier</h3>
-          <State status="later" />
-          <p>In the phone apps, a live magnifier with freeze frame will read the frozen frame aloud and works with a cheap phone stand. It is a flexible alternative for the tasks it supports, not a replacement for specialist hardware.</p>
+          <State status="planned" />
+          <p>In the phone apps, a live magnifier with freeze frame will read the frozen frame aloud and work with a cheap phone stand. It is a flexible alternative for the tasks it supports, not a replacement for specialist hardware.</p>
         </li>
       </ul>
     </div>
@@ -120,92 +120,112 @@ const groups = [
       <p class="intro">Before a page can be read your way, Zacess has to find its text, its structure and its reading order. It never pretends to be surer than it is.</p>
       <ul class="features">
         <li>
-          <h3>PDF text layers</h3>
-          <State status="built" />
-          <p>When a PDF already holds text, Zacess reads it directly, with the position, size and weight of every piece, including subset and two-byte fonts. Encrypted PDFs are refused with a clear message rather than opened empty. A page with no text layer is passed to OCR.</p>
+          <h3>PDFs</h3>
+          <State status="app" />
+          <p>When a PDF already holds text, Zacess reads it directly, with the position and size of every piece. A page with no text is passed to text recognition. Links stay links.</p>
+        </li>
+        <li>
+          <h3>Documents, slides and books</h3>
+          <State status="app" />
+          <p>Open Word, PowerPoint, OpenDocument, RTF, EPUB, Markdown, plain text and saved web pages. Headings, lists, tables, links and image descriptions are kept. A SmartArt diagram reads as a nested list and a chart reads as a table of its values.</p>
+        </li>
+        <li>
+          <h3>Spreadsheets</h3>
+          <State status="app" />
+          <p>Excel, OpenDocument, CSV and TSV sheets open as tables with captions and column headers. A screen reader can say which column you are in.</p>
+        </li>
+        <li>
+          <h3>Course files</h3>
+          <State status="app" />
+          <p>Open a Moodle backup or an IMS Common Cartridge file to read the outline of a course and its pages.</p>
         </li>
         <li>
           <h3>Text recognition (OCR)</h3>
-          <State status="built" />
-          <p>Photos, scans and pages with no text layer are recognised with Tesseract 5, an open-source engine that knows over 100 languages. In the browser version the same engine runs as WebAssembly, so the results and the checks match.</p>
+          <State status="app" />
+          <p>Photos, scans and pages with no text are recognised on your device with Tesseract 5, an open-source engine. The app reads 14 languages: English, Polish, Romanian, Panjabi, Urdu, Portuguese, Spanish, Arabic, Bengali, Gujarati, Italian, French, German and Simplified Chinese. The engine knows over 100. More can follow.</p>
         </li>
         <li>
           <h3>Confidence marking you can check</h3>
-          <State status="built" />
+          <State status="app" />
           <p>Every recognised word carries a confidence score. An ordinary word below 80% is marked for checking. A number, operator, unit or symbol is held to a stricter 95%, because a misread digit or sign changes the meaning and nothing in the sentence gives it away.</p>
-          <p>You can confirm a marked word or correct it. A correction keeps the recognised text one step away and a checked word is never marked again. Marks are announced to screen readers and shown with a dotted underline as well as a highlight, so colour is never the only signal.</p>
+          <p>Marks are announced to screen readers and shown with a dotted underline as well as a highlight. Colour is never the only signal. Confirming or correcting a marked word is built and comes to the app later.</p>
         </li>
         <li>
           <h3>Headings, lists and reading order</h3>
-          <State status="built" />
+          <State status="app" />
           <p>Layout analysis groups text into lines and blocks, finds columns and reads each one top to bottom, detects headings and their levels, rebuilds bulleted and numbered lists with their nesting, keeps subscripts and superscripts and drops repeated page numbers. Words split by a hyphen at the end of a line are joined back together.</p>
-        </li>
-        <li id="maths">
-          <h3>Maths and engineering mode</h3>
-          <State status="built" />
-          <p>Equations are kept as structure, not flattened into text. They are rebuilt as LaTeX and exported as MathML, read the way a lecturer would say them ("V out equals I R", "4.7 kilo-ohms", "12 plus or minus 5 percent") and can be stepped through part by part from the keyboard. Circuit and maths symbols keep their confidence scores.</p>
-          <p>An advanced mode with stronger equation recognition is planned for v2.</p>
         </li>
         <li>
           <h3>Tables</h3>
-          <State status="built" />
-          <p>Rows of short, aligned cells become real tables with header cells, so a screen reader can tell you which column you are in. A table whose cells wrap onto several lines or whose columns do not line up is read as paragraphs for now.</p>
+          <State status="app" />
+          <p>Rows of short, aligned cells become real tables with header cells. A table in a PDF or a photo whose cells wrap onto several lines or whose columns do not line up is read as paragraphs for now.</p>
+        </li>
+        <li id="maths">
+          <h3>Maths and engineering</h3>
+          <State status="app" />
+          <p>Equations from Word, PowerPoint, OpenDocument, EPUB, Markdown and web pages are kept as structure, not flattened into text. They show as real mathematics, are read the way a person would say them ("V out equals I R", "4.7 kilo-ohms") and can be stepped through part by part from the keyboard.</p>
+          <p>You can read a printed equation from a picture too. Draw a box around it, check the reading against the picture and add it to the document. The first time downloads about 134 MB. Handwritten equations cannot be read yet.</p>
         </li>
         <li>
-          <h3>Word files</h3>
-          <State status="browser" />
-          <p>Open a Word (.docx) file and Zacess converts it in your browser into the same document model as every other file, keeping its headings, lists and tables. Today the core reads PDFs, images, saved web pages and text files.</p>
-        </li>
-        <li>
-          <h3>PowerPoint files</h3>
-          <State status="later" />
-          <p>Importing PowerPoint files directly comes after the browser version. Until then, slides saved as a PDF open like any other PDF.</p>
+          <h3>QR codes and barcodes</h3>
+          <State status="app" />
+          <p>Codes in pictures, PDFs and slides are read and their contents are shown as text. Zacess never follows the address.</p>
         </li>
         <li>
           <h3>Comparing with the original</h3>
-          <State status="later" />
+          <State status="planned" />
           <p>Every piece of text already remembers where it sits on the original page. The reading view will use this to show the original image beside any word you are checking, one tap away.</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <section id="lectures" aria-labelledby="lectures-title">
+  <section id="recording" aria-labelledby="recording-title">
+    <span id="lectures"></span>
     <div class="wrap">
-      <h2 id="lectures-title">Lectures</h2>
-      <p class="intro">Everything from one lecture on one clock: the slides, the board, what was said and your notes. The engine is built; the camera, microphone and screens arrive with the apps.</p>
+      <h2 id="recording-title">Recording and capture</h2>
+      <p class="intro">A meeting, a talk, a lesson or a notice on the wall. Keep what was said and what was shown.</p>
+      <figure class="shot wide">
+        <img src="/assets/screens/capture.png" width="1280" height="800" loading="lazy" alt="The Capture page of the app. The text of slide 1, about fire safety, is laid out straight as a heading and a list in the reading profile. Below it is the picture it came from, a slide on a wall seen a little from one side.">
+        <figcaption>Capture keeps one picture of each new slide and reads its text in your profile.</figcaption>
+      </figure>
       <ul class="features">
         <li>
-          <h3>Slide capture</h3>
-          <State status="built" />
-          <p>Point a phone at the projector and Zacess keeps each new slide once. Repeats are dropped and the clearest frame is kept. A bullet appearing is a new step of the same slide, not a new slide. Going back to an earlier slide is recognised. Frames caught halfway through a fade or with a lens cap on are ignored.</p>
-          <p>It is tested with a simulated camera. Testing with a real phone and projector is still to do.</p>
+          <h3>Record audio</h3>
+          <State status="app" />
+          <p>Record a meeting, a talk, a lesson or your own notes. The sound is saved every few seconds as you go. A crash loses at most the last moments. Pause and carry on, play it back, rename it, export it as a WAV file and delete one recording or all of them. If the device runs out of space the recording stops cleanly and keeps what it has.</p>
+        </li>
+        <li>
+          <h3>Capture slides and boards</h3>
+          <State status="app" />
+          <p>Point your camera at a screen, a board or a page and Zacess keeps each new slide once. Repeats are dropped. A bullet appearing is a new step of the same slide, not a new slide. Going back to an earlier slide is recognised. Delete any slide you do not want, then save the rest as one document.</p>
+          <p>It is tested with simulated cameras. Testing with a real phone and projector is still to do.</p>
+        </li>
+        <li>
+          <h3>Take a photo</h3>
+          <State status="app" />
+          <p>Photograph a page, a letter or a whiteboard with your phone or your computer. Check each photo, take it again or add more, then open them as the pages of one document.</p>
         </li>
         <li>
           <h3>Whiteboards and handwritten pages</h3>
-          <State status="built" />
+          <State status="core" />
           <p>Photos of a whiteboard are compared on the ink alone, so a change of light or a shaky hand is not a change. Writing added, rubbed out or rewritten becomes a new version and every earlier version is kept. A person standing in front of the board is not counted as a change.</p>
           <p>Neat handwriting is read; joined handwriting and dark blackboards are not handled yet. A page that could not be read is marked rather than passed off as notes.</p>
         </li>
         <li>
-          <h3>Recording</h3>
-          <State status="built" />
-          <p>Recordings are saved in short pieces as you go, so a crash, a closed app or a flat battery loses at most the last few seconds. Pause and resume as often as you like. If the device runs out of space the recording stops cleanly and keeps what it has.</p>
-        </li>
-        <li>
-          <h3>Transcription and live captions</h3>
-          <State status="built" />
+          <h3>Transcripts and live captions</h3>
+          <State status="core" />
           <p>Speech is turned into text by whisper.cpp, an open-source recogniser that needs no connection. Live captions follow broadcast subtitle guidelines for line length and reading speed, words the recogniser was unsure of are marked like OCR text and transcripts export as WebVTT and SubRip captions.</p>
         </li>
         <li>
           <h3>One timeline</h3>
-          <State status="built" />
+          <State status="core" />
           <p>The recording, the transcript, the slides, the board photos, your bookmarks and chapters sit on one clock. Search across all of them at once and jump to the exact word that was said. Chapters are found from new boards and long pauses. Any chapter you add yourself is never moved.</p>
         </li>
         <li>
-          <h3>Lecturer mode</h3>
-          <State status="later" note="v3" />
-          <p>A lecturer shares a live slide feed and every student receives it in their own reading profile as the lecture happens.</p>
+          <h3>Live slides for everyone in the room</h3>
+          <State status="planned" note="v3" />
+          <p>A presenter shares a live slide feed and everyone receives it in their own reading profile as it happens.</p>
         </li>
       </ul>
     </div>
@@ -213,32 +233,33 @@ const groups = [
 
   <section id="study" class="band" aria-labelledby="study-title">
     <div class="wrap">
-      <h2 id="study-title">Study</h2>
-      <p class="intro">Revision tools that fit around you, with no guilt built in.</p>
+      <h2 id="study-title">Cards and goals</h2>
+      <p class="intro">Remember what you read, with no guilt built in.</p>
       <ul class="features">
         <li>
-          <h3>Flashcards with FSRS</h3>
-          <State status="built" />
-          <p>Make a card straight from any part of a document and it remembers where it came from, so you can always open the source. Cards are scheduled with FSRS-5, the Free Spaced Repetition Scheduler, which spaces each review for the chance of remembering you choose (90% unless you change it).</p>
+          <h3>Flashcards that space themselves out</h3>
+          <State status="app" />
+          <p>Make a card straight from any part of a document and it remembers where it came from. You can always open the source. Cards are scheduled with FSRS-5, the Free Spaced Repetition Scheduler, which brings each one back while you still have a good chance of remembering it.</p>
         </li>
         <li>
-          <h3>Revision paths</h3>
-          <State status="built" />
-          <p>A path is built from a document's headings: read each section, review the cards made from it, then recap the headings at the end. Zacess keeps your place and shows how far along you are.</p>
+          <h3>A path through a document</h3>
+          <State status="app" />
+          <p>A path is built from a document's headings: read each section, review the cards made from it, then go over the headings at the end. Zacess keeps your place and shows how far along you are.</p>
         </li>
         <li>
           <h3>Goals with no streak pressure</h3>
-          <State status="built" />
-          <p>Set a goal in minutes, sections, pages or cards, for today or for a rolling week, so a quiet day never resets anything. At most one reminder a day says what is ready and ends with "Any amount counts." The words streak, missed, broke, lost, behind, failed, must and late are never used. A test checks that.</p>
+          <State status="app" />
+          <p>Set a goal in cards, for today or for the last seven days. A quiet day never resets anything. The words streak, missed, broke, lost, behind, failed, must and late are never used. A test checks that.</p>
+          <p>Goals in minutes, pages and sections are built, along with one gentle reminder a day. They come to the app later.</p>
         </li>
         <li>
           <h3>Anki and Notion export</h3>
-          <State status="built" />
-          <p>Export a deck as Anki text that imports into the right deck and updates the same notes when you import again. Export to Notion as a database CSV. A revision path exports as a checklist with the steps you have done already ticked.</p>
+          <State status="app" />
+          <p>Export a deck as Anki text that imports into the right deck and updates the same notes when you import again. Export to Notion as a database CSV. A path exports as a checklist with the steps you have done already ticked.</p>
         </li>
         <li>
-          <h3>Search your own material</h3>
-          <State status="built" />
+          <h3>Ask your own documents</h3>
+          <State status="core" />
           <p>Ask a question and get the passages from your own documents and boards that answer it, in their original words, each saying the document and page it came from. Nothing is generated or made up: if your material does not cover the question, Zacess says so.</p>
         </li>
       </ul>
@@ -251,25 +272,24 @@ const groups = [
       <p class="intro">Reading in a second language or in a script that runs right to left should not mean losing your place.</p>
       <ul class="features">
         <li>
-          <h3>Bilingual reading</h3>
-          <State status="built" />
-          <p>A translation is kept beside the original block by block. The original is never replaced. Switching language keeps the sentence you were on. Equations are left as they are. A translation whose numbers do not match the original is flagged until someone checks it.</p>
-          <p>You can bring a translation you already have, such as a translated handout, paragraph by paragraph.</p>
-        </li>
-        <li>
-          <h3>Machine translation</h3>
-          <State status="later" />
-          <p>Translation engines will follow the same rules as every optional helper: off until you turn them on, on your device first and labelled with what made them. Translation that runs on your device is arriving in some browsers but not all, so it is planned for later rather than promised in the browser version.</p>
+          <h3>Two languages side by side</h3>
+          <State status="app" />
+          <p>Add a translation you already have and read it in place of the original or beside it. The original is never replaced. Switching language keeps the passage you were on. A number that does not match the original is pointed out. Download the original, the translation or both together.</p>
         </li>
         <li>
           <h3>Right to left</h3>
-          <State status="built" />
-          <p>Zacess knows which languages and scripts run right to left, including Arabic, Hebrew, Persian and Urdu. It marks each side of a bilingual view with its direction. Laying them out right to left in the reading view comes later, in v2.</p>
+          <State status="app" />
+          <p>Arabic and Urdu documents are laid out right to left. In a view with two languages each side keeps its own direction.</p>
         </li>
         <li>
-          <h3>Interface translations</h3>
-          <State status="later" />
-          <p>The interface will be translated through Crowdin, starting with English and then the languages most common among UK students.</p>
+          <h3>Machine translation</h3>
+          <State status="planned" />
+          <p>Translation engines will follow the same rules as every optional helper: off until you turn them on, on your device first and labelled with what made them. Translation that runs on your device is arriving in some browsers but not all. It is planned rather than promised.</p>
+        </li>
+        <li>
+          <h3>The app in your language</h3>
+          <State status="planned" />
+          <p>The app is in English for now. Every word in it is ready to be translated. We plan to use Weblate, an open-source site where volunteers translate, from 2027.</p>
         </li>
       </ul>
     </div>
@@ -282,29 +302,34 @@ const groups = [
       <ul class="features">
         <li>
           <h3>Accessible HTML</h3>
-          <State status="built" />
+          <State status="app" />
           <p>One standalone page with your profile's styles, real headings that never skip a level, lists, tables with header cells, MathML equations, described images and page markers a screen reader can move between. Every export is checked against WCAG 2.2 AA with automated tests on every change.</p>
         </li>
         <li>
           <h3>EPUB 3</h3>
-          <State status="built" />
+          <State status="app" />
           <p>An ebook with a table of contents, a page list, MathML and accessibility metadata, checked with EPUBCheck with warnings treated as failures.</p>
         </li>
         <li>
+          <h3>Check a PDF before you share it</h3>
+          <State status="app" />
+          <p>Open a PDF and Zacess checks its tags, title, language, selectable text, heading levels and reading order. The report gives page numbers and says how to fix each problem in Word, PowerPoint or LaTeX. The same check runs on the command line as <code>zacess check</code>.</p>
+        </li>
+        <li>
           <h3>Braille-ready files</h3>
-          <State status="built" />
+          <State status="core" />
           <p>BRF files for braille displays and embossers in Unified English Braille grade 1 or grade 2, made with liblouis, with the line length and page size your device uses. Headings, lists, tables and equations follow transcriber conventions. Text that needs checking is preceded by a transcriber's note.</p>
           <p>The files have not yet been read on a physical braille display or embossed. That test is still to do.</p>
         </li>
         <li>
-          <h3>Word and audio</h3>
-          <State status="later" />
-          <p>DOCX and MP3 exports come after the browser version.</p>
+          <h3>Word and audio files</h3>
+          <State status="planned" />
+          <p>Save a document as a Word file or listen to it later as an MP3.</p>
         </li>
         <li>
-          <h3>Accessibility checks on any document</h3>
-          <State status="later" />
-          <p>Inspect a document's structure, find missing headings or image descriptions, spot reading order problems and hear it as a screen reader would. Zacess will show what is inaccessible, not only change how it looks.</p>
+          <h3>Checks on any document</h3>
+          <State status="planned" />
+          <p>The PDF check for every other kind of file, with missing image descriptions and a way to hear a document as a screen reader would read it.</p>
         </li>
       </ul>
     </div>
@@ -312,28 +337,33 @@ const groups = [
 
   <section id="capture" aria-labelledby="capture-title">
     <div class="wrap">
-      <h2 id="capture-title">Capture</h2>
-      <p class="intro">Send anything you need to read straight to your library's inbox.</p>
+      <h2 id="capture-title">Bringing pages in</h2>
+      <p class="intro">Get anything you need to read into Zacess without hunting for a file.</p>
       <ul class="features">
         <li>
-          <h3>Web clips</h3>
-          <State status="built" />
-          <p>A web page becomes a clean document that keeps its headings, paragraphs, lists, tables, links, image descriptions, code and quotations. Menus, adverts, cookie notices and other page clutter are left out. Every clip remembers where it came from and when.</p>
+          <h3>Paste in one press</h3>
+          <State status="app" />
+          <p>One press reads your clipboard. Words, a copied web page or a picture open straight away and say where they came from.</p>
         </li>
         <li>
-          <h3>Shared text, images and files</h3>
-          <State status="built" />
-          <p>Text becomes paragraphs and lists, images go through OCR and files go through the importer for their type. The same thing captured twice within ten minutes is kept once.</p>
+          <h3>Open with</h3>
+          <State status="app" />
+          <p>Install the app from your browser, then open a file in it straight from your file manager. Chrome and Edge on a computer support it. You can also drop a file anywhere in the window.</p>
         </li>
         <li>
           <h3>Nothing fetched, nothing sent</h3>
-          <State status="built" />
-          <p>Zacess reads only what you send it. It never downloads a linked page, image or script. A clip goes no further than your library unless you export it.</p>
+          <State status="app" />
+          <p>Zacess reads only what you give it. It never downloads a linked page, image or script. A page goes no further than your own device unless you export it.</p>
         </li>
         <li>
-          <h3>Browser extension, share sheet, clipboard and shortcut</h3>
-          <State status="later" />
-          <p>The ways in come with the apps: a browser extension for Chrome, Edge, Firefox and Safari, the share sheet on iOS and Android, the clipboard and a desktop shortcut.</p>
+          <h3>Browser extension</h3>
+          <State status="core" note="not in the extension stores yet" />
+          <p>Read a selection or a whole web page in Zacess from the toolbar, the right-click menu or the keyboard, in Chrome, Edge and Firefox. Menus, adverts, cookie notices and other page clutter are left out. For now you can <a href="https://github.com/zacesshq/zacess/tree/main/apps/extension">load it from the source code</a>.</p>
+        </li>
+        <li>
+          <h3>Share sheet and shortcut</h3>
+          <State status="planned" />
+          <p>Sharing to Zacess from another app on your phone and a shortcut on your desktop come with the apps.</p>
         </li>
       </ul>
     </div>
@@ -345,23 +375,33 @@ const groups = [
       <p class="intro">If you rely on Zacess for your notes, it must never lose them.</p>
       <ul class="features">
         <li>
-          <h3>Autosave and version history</h3>
-          <State status="built" />
-          <p>Every change is saved and every version is kept. Restoring an earlier version saves it as a new one, so you can always undo the restore too.</p>
+          <h3>Saved at the place you stopped</h3>
+          <State status="app" />
+          <p>Save a document and it waits in your library with its settings and your place. Search, order, rename and delete. Everything stays in your browser on your own device.</p>
         </li>
         <li>
-          <h3>A bin and backups</h3>
-          <State status="built" />
-          <p>Deleted items wait in the bin for 30 days. A backup is a complete copy of your library that opens like any other.</p>
+          <h3>Backups</h3>
+          <State status="app" />
+          <p>Export your whole library to one file and bring it back in another browser or on another device. Restoring adds what is missing and leaves the copies you already have as they were. Recordings export on their own.</p>
+        </li>
+        <li>
+          <h3>Works offline</h3>
+          <State status="app" />
+          <p>After your first visit the app opens with no connection. Keep a language on your device and scans can be read offline too.</p>
+        </li>
+        <li>
+          <h3>Version history and a bin</h3>
+          <State status="core" />
+          <p>Every change is saved and every version is kept. Restoring an earlier version saves it as a new one. You can always undo the restore too. Deleted items wait in the bin for 30 days.</p>
         </li>
         <li>
           <h3>Leave any time</h3>
-          <State status="built" />
+          <State status="core" />
           <p>Export your whole library, with its history, in documented open formats: JSON, Markdown, accessible HTML, Anki text and CSV.</p>
         </li>
         <li>
           <h3>Sync across your devices</h3>
-          <State status="later" note="v3, with the sync rules already built in the core" />
+          <State status="planned" note="v3, with the sync rules already built" />
           <p>The rules for syncing are decided and built before sync is promised. Sync will be optional and Zacess works fully without it.</p>
         </li>
       </ul>

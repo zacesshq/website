@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHead from "../../components/PageHead.astro";
+import { SITE } from "../../site";
 ---
 <BaseLayout
   title="How it works"
@@ -19,7 +20,7 @@ import PageHead from "../../components/PageHead.astro";
       <ol class="pipeline" aria-label="The Zacess document pipeline, in six steps">
         <li>
           <h3>Bring a page</h3>
-          <p>A PDF, a photo of a handout, a scanned textbook page, a projected slide, a whiteboard or a web page. Today the core reads PDFs, images, saved web pages and text. Word files come with the browser version and PowerPoint files later.</p>
+          <p>A PDF, a Word or PowerPoint file, a spreadsheet, an ebook, a photo of a letter, a slide on a screen, a whiteboard or a web page. The <a href="/features/#getting-text">features page</a> lists every kind of file.</p>
         </li>
         <li>
           <h3>Find the text</h3>
@@ -39,12 +40,12 @@ import PageHead from "../../components/PageHead.astro";
           <p>Your profile decides how the document looks: font, size, spacing, line length, contrast and the reading ruler. It is applied as a view over the document, so the original always stays exactly as imported. Change your profile and every document follows.</p>
         </li>
         <li>
-          <h3>Read, listen, study or export</h3>
-          <p>Read it in your profile, have it read aloud, make flashcards from it or export it as accessible HTML, EPUB 3 or a braille-ready file.</p>
+          <h3>Read, listen, remember or export</h3>
+          <p>Read it in your profile, have it read aloud, make cards from it or export it as accessible HTML or EPUB 3. Braille-ready files are built and come to the app later.</p>
         </li>
       </ol>
       <div class="note">
-        <p>The core engine does steps 1 to 6 today for PDFs, images, web pages and text. Word import, read aloud and the reading view you will use on screen come with the browser version. PowerPoint import comes later. The <a href="/features/">features page</a> has the detail on each.</p>
+        <p><a href={SITE.app}>The browser version</a> does all six steps today, on your own device. The <a href="/features/">features page</a> says what is in the app, what is built and what is planned.</p>
       </div>
     </div>
   </section>
@@ -66,8 +67,8 @@ import PageHead from "../../components/PageHead.astro";
   <section aria-labelledby="offline-title">
     <div class="wrap prose">
       <h2 id="offline-title">Offline first</h2>
-      <p>Zacess is built to work with no connection at all. Text recognition, transcription, your reading profile, your library and every export run on your device. You can use it on a train, in a lecture theatre with poor signal or with your Wi-Fi switched off.</p>
-      <p>In the browser version the core runs in your browser as WebAssembly, with pdf.js for PDFs and tesseract.js for OCR, so it works the same way there.</p>
+      <p>Zacess is built to work with no connection at all. Text recognition, transcription, your reading profile, your library and every export run on your device. You can use it on a train, in a hall with poor signal or with your Wi-Fi switched off.</p>
+      <p>In the browser version the core runs in your browser as WebAssembly, with pdf.js for PDFs and tesseract.js for OCR. It works the same way there. The app keeps itself in your browser after your first visit and opens again with no connection.</p>
       <p>When a cloud feature is added later it will be optional and labelled. Read more on the <a href="/privacy/">privacy page</a>.</p>
     </div>
   </section>
@@ -75,6 +76,7 @@ import PageHead from "../../components/PageHead.astro";
   <section id="library" class="band" aria-labelledby="library-title">
     <div class="wrap prose">
       <h2 id="library-title">The library</h2>
+      <p>The browser version keeps your library in your browser's own storage. It saves each document with its profile, cards, translation and your place. One backup file moves it to another browser or device. The rest of this section describes the library built for the apps.</p>
       <p>Your documents, notes, reading profiles, recordings, flashcard decks, study plans and clips all live in one library. It is a single SQLite file that is written safely, so a crash in the middle of a save never corrupts it.</p>
       <h3>Versions</h3>
       <p>Every change is saved straight away and every version is kept. You can read any earlier version and restore it. Restoring saves it as a new version, so history is never rewritten and you can always undo a restore.</p>

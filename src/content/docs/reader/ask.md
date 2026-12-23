@@ -1,19 +1,20 @@
 ---
-title: "Ask questions of your own lectures"
-description: "Answers drawn only from the student's own material, each citing where it came from. The code is in crates/zacess-core/src/ask."
+title: "Ask questions of your own documents"
+description: "Answers drawn only from the person's own material, each citing where it came from. The code is in crates/zacess-core/src/ask."
 section: "use"
 group: "reader"
 order: 20
 product: "Zacess"
 source: "reader"
 repo: "zacesshq/zacess"
-ref: "2bc7be2c19f00523ab7ceea6e58f0fabc5120f03"
-refLabel: "main at 2bc7be2"
+ref: "v0.10.0"
+refLabel: "v0.10.0"
+release: "0.10.0"
 path: "docs/ask.md"
-sourceUrl: "https://github.com/zacesshq/zacess/blob/2bc7be2c19f00523ab7ceea6e58f0fabc5120f03/docs/ask.md"
+sourceUrl: "https://github.com/zacesshq/zacess/blob/v0.10.0/docs/ask.md"
 ---
 
-Answers drawn only from the student's own material, each citing where it came from. The code is in
+Answers drawn only from the person's own material, each citing where it came from. The code is in
 `crates/zacess-core/src/ask`.
 
 ## How it works

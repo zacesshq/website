@@ -32,7 +32,7 @@
     return p;
   }
 
-  function show(query, hits) {
+  function show(query, hits, total) {
     list.textContent = "";
     hits.forEach(function (hit) {
       var li = document.createElement("li");
@@ -43,7 +43,8 @@
       li.appendChild(excerpt(hit.excerpt || ""));
       list.appendChild(li);
     });
-    count.textContent = hits.length === 1 ? "1 page matches \"" + query + "\"" : hits.length + " pages match \"" + query + "\"";
+    var named = " \"" + query + "\"";
+    count.textContent = total === 1 ? "1 page matches" + named : total > hits.length ? "The first " + hits.length + " of " + total + " pages that match" + named : total + " pages match" + named;
     results.hidden = false;
     tree.classList.add("searching");
   }
@@ -63,7 +64,7 @@
     }).then(function (search) {
       if (input.value.trim() !== query) return;
       return Promise.all(search.results.slice(0, 10).map(function (r) { return r.data(); })).then(function (hits) {
-        show(query, hits);
+        show(query, hits, search.results.length);
       });
     }).catch(function () {
       count.textContent = "Search is not available right now.";

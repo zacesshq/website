@@ -77,8 +77,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         # the four tags above are already pinned in the environment, so the pages describe the
-        # same releases as the product pages; the reader and the community files are read at the
-        # commits scripts/docs-manifest.mjs records
+        # same releases as the product pages; the app's guides come from its newest tag and the
+        # community files from the commit scripts/docs-manifest.mjs records
         run: node scripts/sync-docs.mjs --strict
       - name: Check, build and verify
         env:
@@ -98,10 +98,12 @@ jobs:
           live_games=$(curl -fsS "https://zacess.com/games/version.txt?run=$GITHUB_RUN_ID" || true)
           built_profile=$(cat dist/profile/version.txt)
           live_profile=$(curl -fsS "https://zacess.com/profile/version.txt?run=$GITHUB_RUN_ID" || true)
-          echo "Built with Zacess Themes $built, Zacess Scenes $built_scenes, Zacess Games $built_games and Zacess Profile $built_profile. The live site has ${live:-no themes version}, ${live_scenes:-no scenes version}, ${live_games:-no games version} and ${live_profile:-no profile version}." >> "$GITHUB_STEP_SUMMARY"
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$built" = "$live" ] && [ "$built_scenes" = "$live_scenes" ] && [ "$built_games" = "$live_games" ] && [ "$built_profile" = "$live_profile" ]; then
+          built_app=$(cat dist/app/version.txt)
+          live_app=$(curl -fsS "https://zacess.com/app/version.txt?run=$GITHUB_RUN_ID" || true)
+          echo "Built with Zacess Themes $built, Zacess Scenes $built_scenes, Zacess Games $built_games, Zacess Profile $built_profile and the app $built_app. The live site has ${live:-no themes version}, ${live_scenes:-no scenes version}, ${live_games:-no games version}, ${live_profile:-no profile version} and ${live_app:-no app version}." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$built" = "$live" ] && [ "$built_scenes" = "$live_scenes" ] && [ "$built_games" = "$live_games" ] && [ "$built_profile" = "$live_profile" ] && [ "$built_app" = "$live_app" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "Skipped the deploy: no new themes, scenes, games or profile release since the last one." >> "$GITHUB_STEP_SUMMARY"
+            echo "Skipped the deploy: no new themes, scenes, games, profile or app release since the last one." >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Deploy to Cloudflare
         if: steps.live.outputs.skip != 'true'

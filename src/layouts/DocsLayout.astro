@@ -1,14 +1,15 @@
 ---
-import "../styles/docs.css";
 import BaseLayout from "./BaseLayout.astro";
+// after the base layout, whose style sheet sets the page padding this one changes
+import "../styles/docs.css";
 import { getCollection } from "astro:content";
-import { docsNav, DOCS_HOME, type NavLink } from "../data/docs-nav";
+import { docsGroups, DOCS_HOME } from "../data/docs-nav";
 
 interface Heading { depth: number; slug: string; text: string }
 interface Props {
   title: string;
   description: string;
-  /** the address of this page, so the sidebar can mark it */
+  /** the address of this page, for the menu to mark */
   href: string;
   headings?: Heading[];
   /** where a synced page came from; a landing page has none */
@@ -17,8 +18,8 @@ interface Props {
 const { title, description, href, headings = [], origin } = Astro.props;
 
 const entries = await getCollection("docs");
-const titles = new Map<string, string>(entries.map((e) => [e.id, e.data.title]));
-const nav = docsNav(titles);
+const groups = docsGroups(new Map(entries.map((e) => [e.id, e.data.title])));
+const here = groups.find((group) => group.href === href || group.links.some((link) => link.href === href));
 const toc = headings.filter((h) => h.depth === 2);
 const current = (link: string) => (link === href ? "page" : undefined);
 ---
@@ -37,10 +38,12 @@ const current = (link: string) => (link === href ? "page" : undefined);
         <nav class="docs-nav" aria-label="Documentation">
           <div class="docs-nav-body" id="docs-nav-body">
             <form class="docs-search" role="search" action={DOCS_HOME} method="get">
-              <label for="docs-q">Search the documentation</label>
-              <div class="docs-search-row">
-                <input type="search" id="docs-q" name="q" autocomplete="off" spellcheck="false">
-                <button type="submit">Search</button>
+              <label class="vh" for="docs-q">Search the documentation</label>
+              <div class="docs-field">
+                <input type="search" id="docs-q" name="q" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+                <button type="submit" aria-label="Search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                </button>
               </div>
             </form>
             <div class="docs-results" id="docs-results" hidden>
@@ -49,23 +52,18 @@ const current = (link: string) => (link === href ? "page" : undefined);
             </div>
             <ul class="docs-tree">
               <li><a href={DOCS_HOME} aria-current={current(DOCS_HOME)}>Overview</a></li>
-              {nav.map((section) => (
-                <li class="docs-section">
-                  <h2>{section.title}</h2>
-                  <ul>
-                    {section.links.map((link: NavLink) => (
-                      <li>
-                        <a href={link.href} aria-current={current(link.href)}>{link.label}</a>
-                        {link.children && link.children.length > 0 && (
-                          <ul>
-                            {link.children.map((child) => (
-                              <li><a href={child.href} aria-current={current(child.href)}>{child.label}</a></li>
-                            ))}
-                          </ul>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
+              {groups.map((group) => (
+                <li>
+                  <details open={group === here}>
+                    <summary>
+                      {group.title}
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </summary>
+                    <ul>
+                      {group.href && <li><a href={group.href} aria-current={current(group.href)}>{group.title} overview</a></li>}
+                      {group.links.map((link) => <li><a href={link.href} aria-current={current(link.href)}>{link.label}</a></li>)}
+                    </ul>
+                  </details>
                 </li>
               ))}
             </ul>
@@ -75,7 +73,10 @@ const current = (link: string) => (link === href ? "page" : undefined);
       <div class="docs-main">
         {toc.length > 1 && (
           <nav class="docs-toc" aria-labelledby="docs-toc-title">
-            <button class="docs-toggle docs-toc-toggle" type="button" aria-expanded="false" aria-controls="docs-toc-list">On this page</button>
+            <button class="docs-toggle docs-toc-toggle" type="button" aria-expanded="false" aria-controls="docs-toc-list">
+              On this page
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
             <h2 id="docs-toc-title">On this page</h2>
             <ul id="docs-toc-list">
               {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
@@ -83,15 +84,23 @@ const current = (link: string) => (link === href ? "page" : undefined);
           </nav>
         )}
         <article class="docs-article" data-pagefind-body>
-          <h1>{title}</h1>
-          {origin && (
-            <p class="docs-origin" data-pagefind-ignore>
-              From {origin.product} {origin.release ? `v${origin.release}` : origin.refLabel}. <a href={origin.sourceUrl}>Edit this page on GitHub</a>
-            </p>
+          {here && (
+            <nav class="docs-crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+              <ol>
+                <li><a href={DOCS_HOME}>Docs</a></li>
+                <li>{here.href && here.href !== href ? <a href={here.href}>{here.title}</a> : here.title}</li>
+              </ol>
+            </nav>
           )}
+          <h1>{title}</h1>
           <div class="docs-body">
             <slot />
           </div>
+          {origin && (
+            <p class="docs-origin" data-pagefind-ignore>
+              This page describes {origin.product} {origin.release ? `v${origin.release}` : origin.refLabel}. <a href={origin.sourceUrl}>Edit this page on GitHub</a>
+            </p>
+          )}
         </article>
       </div>
     </div>

@@ -29,10 +29,13 @@ const scrollTables = {
       filter: ["table"],
       visit(node, ctx) {
         const under = ctx.data.lastHeading ? ` under ${ctx.data.lastHeading}` : "";
+        // two tables under one heading need two names, as a screen reader lists the regions by name
+        const seen = /** @type {Record<string, number>} */ (ctx.data.tables ??= {});
+        const n = (seen[under] = (seen[under] ?? 0) + 1);
         ctx.wrapNode(node, {
           type: "element",
           tagName: "div",
-          properties: { className: ["table-scroll"], tabindex: "0", role: "region", ariaLabel: `Table${under}` },
+          properties: { className: ["table-scroll"], tabindex: "0", role: "region", ariaLabel: `Table${n > 1 ? ` ${n}` : ""}${under}` },
           children: [],
         });
       },

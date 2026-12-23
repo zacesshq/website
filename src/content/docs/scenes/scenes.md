@@ -1,6 +1,6 @@
 ---
 title: "The scenes"
-description: "There are 65 built-in scenes: 14 general scenes, the original ten among them, which also show while a build passes, 27 pass scenes made for a passing build and"
+description: "There are 65 built-in scenes: 14 general scenes, the original ten among them, which also show while a build passes, 27 pass scenes made for a passing build and…"
 section: "use"
 group: "scenes"
 order: 40

@@ -3,8 +3,8 @@
 The source of [zacess.com](https://zacess.com): what Zacess is, how it works, the roadmap, our
 accessibility, privacy and security statements and the documentation of every Zacess product.
 
-Zacess is a free, open-source reader that turns slides, PDFs, handouts, whiteboards and web pages
-into notes in your own reading profile.
+Zacess is a free, open-source app that turns PDFs, letters, slides, books, photos and web pages into
+text in your own reading profile. It reads them aloud, records sound and reads what a camera sees.
 
 ## Built with
 
@@ -63,7 +63,8 @@ generates from its palette as `previews/themes.json` plus the VS Code theme file
    Cloudflare. It runs on every push to `main`, by hand, on a `themes-release`, `scenes-release`,
    `games-release` or `profile-release` dispatch from a release workflow and once a day. The daily
    run deploys only when a latest release differs from the version the live site reports, so it
-   catches a release whose dispatch was not sent. In the workflow a failed sync stops the run rather
+   catches a release whose dispatch was not sent. The app sends no dispatch. The daily run is what
+   brings a new app release here. Its version is at `/app/version.txt`. In the workflow a failed sync stops the run rather
    than deploying an old copy. The [workflows README](.github/workflows/README.md) has the detail.
 
 The [terminal scenes page](https://zacess.com/scenes/) and the
@@ -77,7 +78,7 @@ stills into `public/games/images`. Each publishes its version at `/scenes/versio
 
 The [releases page](https://zacess.com/releases/) is drawn from `src/content/releases`.
 `scripts/sync-releases.mjs` writes one Markdown file there for each of the five newest GitHub
-releases of the themes, scenes, games and profile repositories, with the notes as they were
+releases of the app, themes, scenes, games and profile repositories, with the notes as they were
 published. A GitHub release is made after its tag is published, so a new version can reach this
 page one deploy later than it reaches its own product page.
 
@@ -104,8 +105,8 @@ rather than written here, so a page can never drift from the release it describe
    `docs-src/`. Its manifest entry is marked `local` with the release it was checked against. The
    Zacess Profile install page, guides and command pages are written this way. The sync prints a
    note once a newer release is out, so those pages are read against it again.
-2. `scripts/sync-docs.mjs` reads Zacess Scenes, Zacess Games, Zacess Themes and Zacess Profile at
-   their newest release tag (the same tag the product pages use) and the reader and the
+2. `scripts/sync-docs.mjs` reads the app, Zacess Scenes, Zacess Games, Zacess Themes and Zacess
+   Profile at their newest release tag (the same tag the product pages use) and the
    organisation's community files at the commit the manifest pins. It takes the first heading as
    the title, drops badges, turns GitHub alerts into plain notes, points links between pages at
    their addresses here and every other relative link at the file on GitHub at the same ref, copies
@@ -118,14 +119,14 @@ rather than written here, so a page can never drift from the release it describe
    only once every fetch has succeeded and removes pages a newer release dropped. A page whose
    source file does not exist yet is skipped with a note rather than failing the build.
 3. `src/content.config.ts` loads those files as the `docs` collection; `src/layouts/DocsLayout.astro`
-   draws each one with the sidebar, the "On this page" list, the release it came from and a link to
-   edit it on GitHub. Code blocks are highlighted at build time in the two high contrast themes and
+   draws each one with the menu, the "On this page" list and, at its end, the release it came from
+   with a link to edit it on GitHub. Code blocks are highlighted at build time in the two high contrast themes and
    their colours written to `/docs/code.css` as classes, since the Content Security Policy allows no
    inline styles; `/docs/theme.css` carries the page colours from the same themes release and
    `scripts/check-contrast.mjs` holds every pair to 7:1 for text and 3:1 for lines.
 4. After the build, [Pagefind](https://github.com/Pagefind/pagefind) indexes the documentation pages into
-   `dist/pagefind/`. The search field in the sidebar queries that index in the browser; without
-   JavaScript the sidebar is shown in full instead.
+   `dist/pagefind/`. The search field in the menu queries that index in the browser. Without
+   JavaScript the field is left out and the groups of the menu still fold, as they are `details` elements.
 
 The deploy needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets. The
 committed copies are refreshed by running the sync scripts and committing the result, which is

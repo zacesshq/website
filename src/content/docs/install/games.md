@@ -1,6 +1,6 @@
 ---
 title: "Install Zacess Games"
-description: "The games are one program, zacess-games. Sound is played by the system's own player (afplay on macOS, PipeWire, PulseAudio or ALSA on Linux and PowerShell on"
+description: "The games are one program, zacess-games. Sound is played by the system's own player (afplay on macOS, PipeWire, PulseAudio or ALSA on Linux and PowerShell on…"
 section: "install"
 order: 3
 product: "Zacess Games"

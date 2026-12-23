@@ -7,10 +7,11 @@ order: 16
 product: "Zacess"
 source: "reader"
 repo: "zacesshq/zacess"
-ref: "2bc7be2c19f00523ab7ceea6e58f0fabc5120f03"
-refLabel: "main at 2bc7be2"
+ref: "v0.10.0"
+refLabel: "v0.10.0"
+release: "0.10.0"
 path: "docs/braille.md"
-sourceUrl: "https://github.com/zacesshq/zacess/blob/2bc7be2c19f00523ab7ceea6e58f0fabc5120f03/docs/braille.md"
+sourceUrl: "https://github.com/zacesshq/zacess/blob/v0.10.0/docs/braille.md"
 ---
 
 How a document becomes a file a braille display or embosser can read. The code is in
@@ -36,8 +37,8 @@ that cannot be checked here.
    character that cannot be shown is counted and reported, not dropped without a word.
 7. Known translations from the liblouis tables are checked against written-out cells. A
    translation reads back as the text it came from.
-8. Reading the output on a physical braille display and embossing it are checked by a person with
-   the hardware (issue 9).
+8. Reading the output on a physical braille display and embossing it need a person with the
+   hardware. That check is not scheduled yet.
 
 ## Translation
 
@@ -68,12 +69,13 @@ heading stay on a page with the line after them. With page numbers on, every pag
 starts with its braille number (the numeric indicator and the digits as the letters A to J) at the
 right margin. The number takes one of the page's lines.
 
-Whatever the text holds is made safe before it reaches the file. All whitespace inside a run, such
-as a newline from OCR, becomes one space before translation, so runs of spaces are not kept. The
-cells that come back must be printable ASCII, because a tab or a stray character would shift every
-cell after it. A translator that returns dot patterns (U+2800 to U+283F) is read back to ASCII
-braille. Anything else is replaced with a question mark and counted: `to_brf_with_report` returns
-the count with the file. A caller should tell the person when it is not zero.
+Whatever the text holds is made safe before it reaches the file. All whitespace inside a run, such as a newline from
+OCR, becomes one space before translation. Runs of spaces are not kept.
+
+The cells that come back must be printable ASCII. A tab or a stray character would shift every cell after it. A
+translator that returns dot patterns (U+2800 to U+283F) is read back to ASCII braille. Anything else is replaced with
+a question mark and counted: `to_brf_with_report` returns the count with the file. A caller should tell the person
+when it is not zero.
 
 **Unicode braille** is the same lines as dot patterns (`U+2800` to `U+28FF`), for software that
 shows braille on screen or feeds a display directly.
@@ -91,7 +93,7 @@ from a transcriber.
 | List | Items at cell 1 running over at cell 3; each nested level steps in two cells; ordered items keep their numbers |
 | Table | Listed row by row after a transcriber's note giving the number of data rows, with the cells of a row separated by a translated semicolon. Each cell is preceded by its column heading, so a row makes sense on its own on a one-line display |
 | Image | Its description in a transcriber's note. When it has none yet, the note says so |
-| Equation | The equation, then its natural reading in a transcriber's note for readers who have not met the technical code. The equation is a plain-text rendering of the source put through the UEB technical tables: a fraction becomes `(a)/(b)`, subscripts and powers lose their braces and any other LaTeX is left as it is. Full UEB technical structure (radicals, matrices) needs a maths braille translator and is not done here |
+| Equation | The equation, then its natural reading in a transcriber's note for readers who have not met the technical code. The equation is a plain-text rendering of the source put through the UEB technical tables: a fraction becomes `(a)/(b)`, subscripts and powers lose their braces. An equation that holds anything more, such as a root, a sum or a matrix, is laid out on one line with brackets around its parts. Full UEB technical structure (radicals, matrices) needs a maths braille translator and is not done here |
 | Page break | A blank line. A page break in the source does not start a new braille page; braille pages follow the length setting |
 
 Text that [needs checking](/docs/reader/ocr/#confidence-thresholds) is preceded by a transcriber's note reading
@@ -100,8 +102,9 @@ sighted reader gets from the highlight.
 
 ## Checking it
 
-The tests that need liblouis run when `lou_translate` is installed. CI installs it (see the
-workflow), so they run there; on a machine without it they report that they were skipped.
+The tests that need liblouis run when `lou_translate` is installed. CI installs it and sets
+`ZACESS_REQUIRE_TOOLS=1`, which turns a missing liblouis into a failure there. On a machine without it
+they are skipped with a line on stderr that names the tool (see `crates/zacess-core/src/test_tools.rs`).
 
 - **Known translations.** Written-out cells, uppercase as a BRF has them, for the strong contractions (the, and, for, with, of),
   the alphabetic wordsigns (knowledge, children, braille), groupsigns, capitals, numbers and a

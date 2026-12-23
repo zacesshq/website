@@ -7,10 +7,11 @@ order: 15
 product: "Zacess"
 source: "reader"
 repo: "zacesshq/zacess"
-ref: "2bc7be2c19f00523ab7ceea6e58f0fabc5120f03"
-refLabel: "main at 2bc7be2"
+ref: "v0.10.0"
+refLabel: "v0.10.0"
+release: "0.10.0"
 path: "docs/export.md"
-sourceUrl: "https://github.com/zacesshq/zacess/blob/2bc7be2c19f00523ab7ceea6e58f0fabc5120f03/docs/export.md"
+sourceUrl: "https://github.com/zacesshq/zacess/blob/v0.10.0/docs/export.md"
 ---
 
 How a document plus a reading profile becomes accessible output. The code lives in
@@ -32,7 +33,7 @@ on `<html>` and real structure throughout.
 | List | `<ul>` or `<ol>` with nested lists inside their `<li>` |
 | Table | `<table>` with `<caption>`, `<thead>` for leading header rows, `<th scope="col">` and `<th scope="row">`, `colspan` and `rowspan` |
 | Image | `<figure><img alt="…"/></figure>`. An image with no description yet says so in its alt text rather than being silent. One whose file cannot be found is described in a `<figcaption>` instead |
-| Equation | `<math>` with presentation MathML built from the recognised equation and the original kept in an `<annotation>`; `display="block"` when set on its own line |
+| Equation | `<math>` with presentation MathML built from the recognised equation and the original kept in an `<annotation>`; `display="block"` when set on its own line. An equation inside a sentence, a list or a table is written the same way in its place. `alttext` always carries the natural reading |
 | Page break | `<hr role="doc-pagebreak" aria-label="Page N"/>`, invisible but present, so a screen reader can announce and navigate pages |
 
 Every block carries `id="b<id>"` from the document model, so a link can point at any block. A run
@@ -90,3 +91,15 @@ EPUBCHECK_JAR=/path/to/epubcheck.jar cargo test -p zacess-core export
 ## Braille
 
 Braille-ready files are described in [braille.md](/docs/reader/braille/).
+
+## Downloading a translation
+
+After adding a translation choose **Passages to download**. Each new document starts
+with **Original only**. Choose **Translation only** or **Original and translation together**
+before downloading HTML or EPUB. This choice is separate from the side you are reading.
+
+We put the original first in each pair. Where space allows the translation sits beside it.
+On a narrow screen it follows underneath. With styles off the passages stay in that order.
+We mark the language and direction of each passage. If a translation is missing we keep the
+original passage. We show standalone equations once. Where numbers differ we put a warning
+in words after the translation. Check both passages before sharing.

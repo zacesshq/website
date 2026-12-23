@@ -7,10 +7,11 @@ order: 14
 product: "Zacess"
 source: "reader"
 repo: "zacesshq/zacess"
-ref: "2bc7be2c19f00523ab7ceea6e58f0fabc5120f03"
-refLabel: "main at 2bc7be2"
+ref: "v0.10.0"
+refLabel: "v0.10.0"
+release: "0.10.0"
 path: "docs/library.md"
-sourceUrl: "https://github.com/zacesshq/zacess/blob/2bc7be2c19f00523ab7ceea6e58f0fabc5120f03/docs/library.md"
+sourceUrl: "https://github.com/zacesshq/zacess/blob/v0.10.0/docs/library.md"
 ---
 
 Where documents, notes, reading profiles, recordings, study decks and plans and captured clips live
@@ -28,16 +29,17 @@ keep working while a save runs. SQLite is bundled with the engine, so nothing ha
 | `items` | `id`, `kind` (`document`, `note`, `profile`, `recording`, `deck`, `study_plan` or `clip`), `title`, `created_at`, `updated_at`, `deleted_at` (set while the item is in the bin) and `current_version` |
 | `versions` | `item_id`, `number`, `saved_at`, `content_hash` and `content`, the item's JSON at that version |
 
-Times are Unix seconds. Documents are stored as [document model JSON](/docs/reader/document-model/), profiles
-as [profile JSON](/docs/reader/reading-profiles/) and notes as JSON with a title, Markdown text and, when the
-note is attached to a place in a document, that document's id and block id. A recording item is
-the JSON entry of a [finished lecture recording](/docs/reader/recording/): title, times, length, how it ended
-and where its audio is. The audio itself stays in the recording store. Decks and study plans are
-the JSON of a [study deck or plan](/docs/reader/study/). A clip is an inbox entry from
-[universal capture](/docs/reader/universal-capture/#the-inbox): its title, whether it is new, where it came
-from, a fingerprint for spotting repeats and either a document or a link note. A version 1, 2 or 3
-library gains the kinds it lacks when it is opened. The table has to be made again to allow them and
-every row is kept.
+Times are Unix seconds. Documents are stored as [document model JSON](/docs/reader/document-model/), profiles as
+[profile JSON](/docs/reader/reading-profiles/) and notes as JSON with a title, Markdown text and, when the note is attached to a
+place in a document, that document's id and block id.
+
+A recording item is the JSON entry of a [finished lecture recording](/docs/reader/recording/): title, times, length, how it ended
+and where its audio is. The audio itself stays in the recording store. Decks and study plans are the JSON of a
+[study deck or plan](/docs/reader/study/). A clip is an inbox entry from [universal capture](/docs/reader/universal-capture/#the-inbox): its
+title, whether it is new, where it came from, a fingerprint for spotting repeats and either a document or a link note.
+
+A version 1, 2 or 3 library gains the kinds it lacks when it is opened. The table has to be made again to allow them
+and every row is kept.
 
 ## Autosave and version history
 

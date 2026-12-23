@@ -1,6 +1,6 @@
 ---
 title: "AI policy"
-description: "This policy covers every contribution to Zacess from people outside the project: code, documentation, commits, issues, pull requests, comments, reviews and"
+description: "This policy covers every contribution to Zacess from people outside the project: code, documentation, commits, issues, pull requests, comments, reviews and…"
 section: "contribute"
 order: 51
 product: "Zacess"

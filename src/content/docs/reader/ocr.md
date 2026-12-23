@@ -7,10 +7,11 @@ order: 8
 product: "Zacess"
 source: "reader"
 repo: "zacesshq/zacess"
-ref: "2bc7be2c19f00523ab7ceea6e58f0fabc5120f03"
-refLabel: "main at 2bc7be2"
+ref: "v0.10.0"
+refLabel: "v0.10.0"
+release: "0.10.0"
 path: "docs/ocr.md"
-sourceUrl: "https://github.com/zacesshq/zacess/blob/2bc7be2c19f00523ab7ceea6e58f0fabc5120f03/docs/ocr.md"
+sourceUrl: "https://github.com/zacesshq/zacess/blob/v0.10.0/docs/ocr.md"
 ---
 
 How images and scanned pages become text and how a doubtful word, number or symbol is flagged. The
@@ -29,7 +30,7 @@ The engine for native builds is **Tesseract 5**.
 | Open source | Apache-2.0, maintained since 2006, packaged for Windows, macOS and Linux |
 | Native or WebAssembly | Native through the `tesseract` command or `libtesseract`. In the browser the same engine runs as WebAssembly through tesseract.js, with the same models and the same word-level confidences, so the web app can share the thresholds and the layout code below |
 | Confidence per word | The TSV output carries a confidence for every word, which is what the model needs |
-| Languages | Over 100 trained languages |
+| Languages | Tesseract supports over 100 languages. The browser offers [14 document languages](/docs/reader/browser-version/#document-language) with data loaded on demand. |
 
 Alternatives considered:
 

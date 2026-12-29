@@ -17,10 +17,34 @@ const TIMEOUT = 15000;
 export const headers = { "User-Agent": "zacess-website-sync", Accept: "application/vnd.github+json" };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
-export async function get(url, init = {}) {
-  const res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT) });
-  if (!res.ok) throw new Error(`${url} answered ${res.status}`);
-  return res;
+// GitHub sometimes turns a request away for a moment (429 for too many at once, 5xx on a bad day)
+// and one refused file used to stop the whole deploy. Those and a dropped connection are tried
+// again after 5, 15 and 45 seconds or after the wait GitHub asks for, up to a minute. Any other
+// answer, such as a missing file, fails at once
+const WAITS = [5, 15, 45];
+const MOST = 60;
+const sleep = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
+
+export async function get(url, init = {}, wait = sleep) {
+  for (let tries = 0; ; tries++) {
+    let problem;
+    let asked = 0;
+    try {
+      const res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT) });
+      if (res.ok) return res;
+      problem = new Error(`${url} answered ${res.status}`);
+      if (res.status !== 429 && res.status < 500) throw Object.assign(problem, { final: true });
+      asked = Number(res.headers.get("retry-after")) || 0;
+    } catch (error) {
+      if (error.final) throw error;
+      problem = error;
+    }
+    if (tries === WAITS.length) throw problem;
+    // the files are asked for together. A little chance keeps them from all coming back at once
+    const seconds = Math.min(Math.max(WAITS[tries], asked), MOST) + Math.random() * 3;
+    console.warn(`${problem.message}. Trying again in ${Math.round(seconds)} seconds`);
+    await wait(seconds);
+  }
 }
 
 export const SEMVER = /^v(\d+)\.(\d+)\.(\d+)$/;

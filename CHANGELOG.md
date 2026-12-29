@@ -7,6 +7,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- The daily deploy tries again when GitHub turns a request away for a moment. One refused file used to stop it.
+
 ## [1.2.0] - 2026-12-23
 
 ### Added
